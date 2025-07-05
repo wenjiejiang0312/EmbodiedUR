@@ -1,3 +1,3 @@
 """
-Alicia机械臂和摄像头核心模块
+UR机械臂和Realsense摄像头
 """ 
