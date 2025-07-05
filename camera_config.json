@@ -1,7 +1,8 @@
 [
     {
-        "name": "head",
-        "camera_id": "0",
+        "name": "head_realsenseD455",
+        "type": "realsense",
+        "camera_id": "14132225298",
         "width": 640,
         "height": 480,
         "fps": 30
