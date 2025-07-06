@@ -2,10 +2,11 @@
 # coding=utf-8
 
 """
-进程管理器模块 (最终版)
+进程管理器模块 (最终版，含健康检查)
 =====================================
 负责多进程架构下的进程创建、通信和数据同步。
 该模块现在依赖于外部的 'camera_manager.py' 和 'ur_control.py' 来处理所有硬件交互。
+新增了 check_processes_health 方法用于监控核心进程状态。
 """
 
 import sys
@@ -22,21 +23,18 @@ import json
 from pathlib import Path
 
 # --- 依赖导入 ---
-# 导入外部摄像头管理器
 try:
     from camera_manager import Camera, load_camera_config
 except ImportError:
     logging.critical("无法导入 'camera_manager.py'。请确保该文件与 process_manager.py 在同一目录下。")
     sys.exit(1)
 
-# 导入外部机械臂控制器
 try:
     from ur_control import ArmController
 except ImportError:
     logging.critical("无法导入 'ur_control.py'。请确保该文件与 process_manager.py 在同一目录下。")
     sys.exit(1)
 
-# 导入 OpenCV (主要用于录制进程保存图像)
 try:
     import cv2
 except ImportError:
@@ -72,7 +70,6 @@ class ProcessManager:
         if self.mode not in ["eval", "record"]:
             raise ValueError(f"无效的模式 '{self.mode}'。支持的模式为 'eval' 或 'record'。")
 
-        # 配置参数
         self.ur_gripper_config_file: Optional[str] = None
         self.camera_config_file: Optional[str] = None
         self.camera_configs: List[Dict[str, Any]] = []
@@ -82,7 +79,6 @@ class ProcessManager:
         if not self._load_main_config():
             raise ValueError(f"无法加载主配置文件 '{main_config_path}' 或其引用的子配置。")
 
-        # 进程和通信
         self.processes: Dict[str, Process] = {}
         self.arm_queue = Queue(maxsize=10)
         self.camera_queues = {cam['name']: Queue(maxsize=90) for cam in self.camera_configs}
@@ -91,7 +87,6 @@ class ProcessManager:
         self.save_queue = Queue()
         self.stop_event = Event()
         
-        # 共享状态
         self.manager = Manager()
         self.shared_state: DictProxy = self.manager.dict()
         self.shared_state['running'] = False
@@ -100,7 +95,6 @@ class ProcessManager:
         self.shared_state['save_path'] = None
 
     def _load_main_config(self) -> bool:
-        """从主配置文件加载子配置文件路径及其他全局配置。"""
         try:
             with open(self.main_config_path, 'r', encoding='utf-8') as f:
                 main_config = json.load(f)
@@ -126,37 +120,25 @@ class ProcessManager:
             return False
 
     def start_processes(self) -> bool:
-        """启动所有子进程"""
         try:
             self.logger.info(f"正在启动所有进程 (模式: {self.mode})...")
             self.shared_state['running'] = True
 
-            # 1. 启动机械臂数据采集进程
-            arm_process = Process(target=self._arm_process_worker, name="ArmProcess", args=(self.ur_gripper_config_file, self.debug_mode, self.arm_queue, self.stop_event))
-            arm_process.start()
-            self.processes['arm'] = arm_process
-
-            # 2. 启动摄像头数据采集进程
+            all_processes_to_start = {
+                'arm': (self._arm_process_worker, (self.ur_gripper_config_file, self.debug_mode, self.arm_queue, self.stop_event)),
+                'sync': (self._sync_process_worker, (self.arm_queue, self.camera_queues, self.sync_queue, self.stop_event)),
+                'data_router': (self._data_router_process_worker, (self.mode, self.sync_queue, self.display_queue, self.save_queue, self.stop_event, self.shared_state)),
+                'data_recorder': (self._data_record_process_worker, (self.save_queue, self.stop_event, self.arm_name, list(self.camera_queues.keys()), self.shared_state))
+            }
             for cam_config in self.camera_configs:
                 cam_name = cam_config['name']
-                camera_process = Process(target=self._camera_process_worker, name=f"CameraProcess-{cam_name}", args=(cam_config, self.debug_mode, self.camera_queues[cam_name], self.stop_event))
-                camera_process.start()
-                self.processes[f'camera_{cam_name}'] = camera_process
+                all_processes_to_start[f'camera_{cam_name}'] = (self._camera_process_worker, (cam_config, self.debug_mode, self.camera_queues[cam_name], self.stop_event))
 
-            # 3. 启动数据同步进程
-            sync_process = Process(target=self._sync_process_worker, name="SyncProcess", args=(self.arm_queue, self.camera_queues, self.sync_queue, self.stop_event))
-            sync_process.start()
-            self.processes['sync'] = sync_process
-
-            # 4. 启动数据路由进程
-            router_process = Process(target=self._data_router_process_worker, name="DataRouterProcess", args=(self.mode, self.sync_queue, self.display_queue, self.save_queue, self.stop_event, self.shared_state))
-            router_process.start()
-            self.processes['data_router'] = router_process
-
-            # 5. 启动数据保存进程
-            recorder_process = Process(target=self._data_record_process_worker, name="RecordProcess", args=(self.save_queue, self.stop_event, self.arm_name, list(self.camera_queues.keys()), self.shared_state))
-            recorder_process.start()
-            self.processes['data_recorder'] = recorder_process
+            for name, (target, args) in all_processes_to_start.items():
+                process_name = name.replace('_', ' ').title().replace(' ', '') + "Process"
+                process = Process(target=target, name=process_name, args=args)
+                process.start()
+                self.processes[name.split('_')[0] if '_' in name else name] = process # Store by main name for health check
 
             self.logger.info(f"所有进程 ({len(self.processes)}个) 已启动。")
             return True
@@ -165,8 +147,26 @@ class ProcessManager:
             self.stop_processes()
             return False
 
+    def check_processes_health(self) -> bool:
+        """
+        检查所有核心数据采集进程是否都还存活。
+        """
+        if not self.shared_state.get('running', False):
+            self.logger.warning("进程管理器未运行，无法检查健康状态。")
+            return False
+
+        all_alive = True
+        for name, process in self.processes.items():
+            if name.startswith('arm') or name.startswith('camera'):
+                if not process.is_alive():
+                    self.logger.error(f"!!! 健康检查失败: 核心进程 '{process.name}' (PID: {process.pid}) 已意外终止！")
+                    all_alive = False
+        
+        if all_alive:
+            self.logger.debug("健康检查通过：所有核心数据采集进程都在运行。")
+        return all_alive
+
     def stop_processes(self) -> None:
-        """停止所有子进程"""
         if not self.shared_state.get('running', False): return
         self.logger.info("正在停止所有进程...")
         self.shared_state['running'] = False
@@ -174,10 +174,10 @@ class ProcessManager:
 
         for name, process in self.processes.items():
             if process.is_alive():
-                self.logger.info(f"等待进程 '{name}' 结束...")
+                self.logger.info(f"等待进程 '{process.name}' 结束...")
                 process.join(timeout=3.0)
                 if process.is_alive():
-                    self.logger.warning(f"进程 '{name}' 未在3秒内响应，强制终止。")
+                    self.logger.warning(f"进程 '{process.name}' 未在3秒内响应，强制终止。")
                     process.terminate()
         
         self.processes.clear()
@@ -188,19 +188,15 @@ class ProcessManager:
         self.logger.info("所有进程已停止。")
 
     def get_synchronized_data(self, timeout: float = 1.0) -> Optional[Dict[str, Any]]:
-        """从同步队列获取一帧同步后的数据"""
         if not self.shared_state.get('running', False): return None
         try:
-            if self.mode == "eval":
-                return self.display_queue.get(timeout=timeout)
-            elif self.mode == "record":
-                return self.shared_state.get('sync_data')
+            if self.mode == "eval": return self.display_queue.get(timeout=timeout)
+            if self.mode == "record": return self.shared_state.get('sync_data')
             return None
         except Empty:
             return None
 
     def start_save(self, save_path: str) -> None:
-        """开始数据保存"""
         if not self.shared_state.get('running', False): return
         save_path_obj = Path(save_path)
         save_path_obj.mkdir(parents=True, exist_ok=True)
@@ -209,24 +205,21 @@ class ProcessManager:
         self.logger.info(f"已设置保存模式为 True，路径: {self.shared_state['save_path']}")
 
     def stop_save(self) -> None:
-        """停止数据保存"""
         if not self.shared_state.get('running', False): return
         self.shared_state['save_mode'] = False
         self.shared_state['save_path'] = None
         self.logger.info("已设置保存模式为 False。")
 
-    # ==========================================================
-    # 进程工作函数 (静态方法)
-    # ==========================================================
     @staticmethod
     def _arm_process_worker(ur_gripper_config_path: str, debug_mode: bool, output_queue: Queue, stop_event: Event) -> None:
-        """机械臂数据采集进程的工作函数"""
         logger = logging.getLogger("ArmProcess")
         logger.info("进程已启动。")
         arm_controller: Optional[ArmController] = None
         try:
             arm_controller = ArmController(ur_gripper_config_path, debug_mode)
-            if not arm_controller.connect(): return
+            if not arm_controller.connect():
+                logger.error("硬件连接失败，进程将退出。")
+                return
             logger.info("机械臂已连接，开始数据采集。")
             while not stop_event.is_set():
                 arm_data = arm_controller.read_joint_state()
@@ -238,21 +231,22 @@ class ProcessManager:
                 except Empty: pass
                 time.sleep(0.01)
         except Exception as e:
-            logger.exception(f"进程异常: {e}")
+            logger.exception(f"进程发生未捕获的异常: {e}")
         finally:
             if arm_controller: arm_controller.disconnect()
             logger.info("进程已结束。")
 
     @staticmethod
     def _camera_process_worker(camera_config: Dict[str, Any], debug_mode: bool, output_queue: Queue, stop_event: Event) -> None:
-        """摄像头数据采集进程的工作函数"""
         cam_name = camera_config["name"]
         logger = logging.getLogger(f"CameraProcess[{cam_name}]")
         logger.info("进程已启动。")
         camera: Optional[Camera] = None
         try:
             camera = Camera(**camera_config)
-            if not camera.connect(): return
+            if not camera.connect():
+                logger.error("硬件连接失败，进程将退出。")
+                return
             logger.info("摄像头已连接，开始数据采集。")
             while not stop_event.is_set():
                 frame, timestamp = camera.capture_frame()
@@ -270,22 +264,20 @@ class ProcessManager:
                     output_queue.put(packet, block=False)
                 except Empty: pass
         except Exception as e:
-            logger.exception(f"进程异常: {e}")
+            logger.exception(f"进程发生未捕获的异常: {e}")
         finally:
             if camera: camera.disconnect()
             logger.info("进程已结束。")
 
     @staticmethod
     def _sync_process_worker(arm_queue: Queue, camera_queues: Dict[str, Queue], output_queue: Queue, stop_event: Event) -> None:
-        """数据同步进程的工作函数"""
-        # (此函数逻辑复杂且与外部模块无关，保持原样)
         logger = logging.getLogger("SyncProcess")
         logger.info("进程已启动。")
         arm_buffer: List[DataPacket] = []
         camera_buffers: Dict[str, List[DataPacket]] = {name: [] for name in camera_queues.keys()}
         
         ARM_BUFFER_SIZE, CAMERA_BUFFER_SIZE = 30, 60
-        CAM_MAX_TIME_DIFF, ARM_MAX_TIME_DIFF = 0.050, 0.020
+        CAM_MAX_TIME_DIFF, ARM_MAX_TIME_DIFF = 0.02, 0.010 # 使用放宽的调试值
 
         try:
             while not stop_event.is_set():
@@ -297,8 +289,7 @@ class ProcessManager:
                 for name in camera_buffers: camera_buffers[name] = camera_buffers[name][-CAMERA_BUFFER_SIZE:]
 
                 if not arm_buffer or any(not buf for buf in camera_buffers.values()):
-                    time.sleep(0.005)
-                    continue
+                    time.sleep(0.005); continue
 
                 ref_cam_name = list(camera_buffers.keys())[0]
                 found_sync_set = False
@@ -326,8 +317,7 @@ class ProcessManager:
                 if abs(closest_arm_packet.timestamp - avg_cam_ts) > ARM_MAX_TIME_DIFF: continue
 
                 sync_data = {
-                    'timestamp': avg_cam_ts,
-                    'arm_data': closest_arm_packet.data,
+                    'timestamp': avg_cam_ts, 'arm_data': closest_arm_packet.data,
                     'arm_timestamp': closest_arm_packet.timestamp,
                     'images': {name: packet.data for name, packet in current_selection.items()},
                     'images_timestamps': {name: packet.timestamp for name, packet in current_selection.items()}
@@ -341,14 +331,12 @@ class ProcessManager:
                         camera_buffers[name] = [cb for cb in camera_buffers[name] if cb.timestamp > p.timestamp]
                 except Empty: pass
         except Exception as e:
-            logger.exception(f"进程异常: {e}")
+            logger.exception(f"进程发生未捕获的异常: {e}")
         finally:
             logger.info("进程已结束。")
 
     @staticmethod
     def _data_router_process_worker(mode: str, sync_queue: Queue, display_queue: Queue, save_queue: Queue, stop_event: Event, shared_state: DictProxy) -> None:
-        """数据路由进程的工作函数"""
-        # (此函数逻辑与外部模块无关，保持原样)
         logger = logging.getLogger("DataRouterProcess")
         logger.info("进程已启动。")
         try:
@@ -365,14 +353,12 @@ class ProcessManager:
                         save_queue.put(sync_data, block=False)
                 except Empty: continue
         except Exception as e:
-            logger.exception(f"进程异常: {e}")
+            logger.exception(f"进程发生未捕获的异常: {e}")
         finally:
             logger.info("进程已结束。")
 
     @staticmethod
     def _data_record_process_worker(save_queue: Queue, stop_event: Event, arm_name: str, camera_names: List[str], shared_state: DictProxy) -> None:
-        """数据保存进程的工作函数"""
-        # (此函数逻辑与外部模块无关，保持原样)
         logger = logging.getLogger("RecordProcess")
         logger.info("进程已启动。")
         if cv2 is None:
@@ -394,7 +380,7 @@ class ProcessManager:
                     time.sleep(0.1); continue
                 
                 new_path = Path(save_path_str)
-                if active_save_path != new_path: active_save_path = new_path; reset_counters(); logger.info(f"开始保存到: {active_save_path}")
+                if active_save_path != new_path: active_save_path = new_path; reset_counters(); logger.info(f"开始保存到新路径: {active_save_path}")
 
                 try:
                     data = save_queue.get(timeout=0.1)
@@ -417,48 +403,6 @@ class ProcessManager:
                             writer.writerow([counters['arm'], data['timestamp']] + js.tolist())
                 except Empty: continue
         except Exception as e:
-            logger.exception(f"进程异常: {e}")
+            logger.exception(f"进程发生未捕获的异常: {e}")
         finally:
             logger.info("进程已结束。")
-
-
-# --- 示例用法 ---
-if __name__ == '__main__':
-    logging.info("这是一个模块，请在您的主应用程序中导入并使用 ProcessManager。")
-    logging.info("以下为简单的演示流程：")
-
-    try:
-        manager = ProcessManager(mode="eval")
-        manager.start_processes()
-
-        logging.info("主进程开始运行。按 Ctrl+C 停止。")
-        
-        save_dir = Path("recorded_data") / time.strftime("%Y%m%d_%H%M%S")
-        logging.info(f"将在3秒后开始保存数据到 '{save_dir}'，持续5秒。")
-        time.sleep(3)
-        manager.start_save(str(save_dir))
-        
-        start_time = time.time()
-        while time.time() - start_time < 5:
-            sync_data = manager.get_synchronized_data(timeout=0.1)
-            if sync_data:
-                arm_pos = sync_data['arm_data']['joint_state']
-                logging.info(f"主进程收到同步数据: Arm[0]={arm_pos[0]:.3f}, 图像数={len(sync_data['images'])}")
-                if cv2:
-                    for name, img in sync_data['images'].items(): cv2.imshow(name, img)
-                    if cv2.waitKey(1) & 0xFF == ord('q'): break
-            else:
-                logging.info("主进程等待数据...")
-
-        manager.stop_save()
-        logging.info("保存已停止。继续运行5秒...")
-        time.sleep(5)
-
-    except (KeyboardInterrupt, ValueError) as e:
-        logging.info(f"程序中断或初始化失败: {e}")
-    finally:
-        if 'manager' in locals() and manager:
-            logging.info("正在关闭 ProcessManager...")
-            manager.stop_processes()
-        if cv2: cv2.destroyAllWindows()
-        logging.info("程序结束。")
