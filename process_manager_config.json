@@ -1,0 +1,6 @@
+{
+    "ur_gripper_config_file": "ur_gripper_config.json",
+    "camera_config_file": "camera_config.json",
+    "arm_name": "UR5_Gripper",
+    "debug_mode": false
+}
