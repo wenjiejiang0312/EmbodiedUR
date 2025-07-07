@@ -1,0 +1,79 @@
+ 'pos'
+录制中 [组 2/2] | 剩余时间: 1.8s | 机械臂 J1: -0.05072025-07-07 16:49:45,246 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.7s | 机械臂 J1: -0.05062025-07-07 16:49:45,283 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.7s | 机械臂 J1: -0.05062025-07-07 16:49:45,321 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.7s | 机械臂 J1: -0.05062025-07-07 16:49:45,347 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.6s | 机械臂 J1: -0.05062025-07-07 16:49:45,385 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.6s | 机械臂 J1: -0.05062025-07-07 16:49:45,417 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.6s | 机械臂 J1: -0.05072025-07-07 16:49:45,449 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.5s | 机械臂 J1: -0.05062025-07-07 16:49:45,481 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.5s | 机械臂 J1: -0.05062025-07-07 16:49:45,518 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.5s | 机械臂 J1: -0.05072025-07-07 16:49:45,545 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.4s | 机械臂 J1: -0.05062025-07-07 16:49:45,582 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.4s | 机械臂 J1: -0.05072025-07-07 16:49:45,614 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.4s | 机械臂 J1: -0.05072025-07-07 16:49:45,646 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.3s | 机械臂 J1: -0.05062025-07-07 16:49:45,683 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.3s | 机械臂 J1: -0.05062025-07-07 16:49:45,720 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.3s | 机械臂 J1: -0.05062025-07-07 16:49:45,747 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.2s | 机械臂 J1: -0.05062025-07-07 16:49:45,784 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.2s | 机械臂 J1: -0.05072025-07-07 16:49:45,816 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.2s | 机械臂 J1: -0.05062025-07-07 16:49:45,848 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.1s | 机械臂 J1: -0.05072025-07-07 16:49:45,885 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.1s | 机械臂 J1: -0.05062025-07-07 16:49:45,917 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.1s | 机械臂 J1: -0.05062025-07-07 16:49:45,949 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.0s | 机械臂 J1: -0.05072025-07-07 16:49:45,980 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.0s | 机械臂 J1: -0.05062025-07-07 16:49:46,018 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 1.0s | 机械臂 J1: -0.05072025-07-07 16:49:46,049 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.9s | 机械臂 J1: -0.05062025-07-07 16:49:46,081 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.9s | 机械臂 J1: -0.05062025-07-07 16:49:46,118 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.9s | 机械臂 J1: -0.05062025-07-07 16:49:46,150 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.8s | 机械臂 J1: -0.05062025-07-07 16:49:46,182 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.8s | 机械臂 J1: -0.05062025-07-07 16:49:46,214 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.8s | 机械臂 J1: -0.05062025-07-07 16:49:46,251 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.7s | 机械臂 J1: -0.05062025-07-07 16:49:46,283 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.7s | 机械臂 J1: -0.05062025-07-07 16:49:46,315 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.7s | 机械臂 J1: -0.05062025-07-07 16:49:46,352 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.6s | 机械臂 J1: -0.05062025-07-07 16:49:46,389 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.6s | 机械臂 J1: -0.05062025-07-07 16:49:46,415 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.6s | 机械臂 J1: -0.05062025-07-07 16:49:46,453 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.5s | 机械臂 J1: -0.05062025-07-07 16:49:46,484 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.5s | 机械臂 J1: -0.05062025-07-07 16:49:46,516 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.5s | 机械臂 J1: -0.05062025-07-07 16:49:46,548 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.4s | 机械臂 J1: -0.05062025-07-07 16:49:46,585 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.4s | 机械臂 J1: -0.05062025-07-07 16:49:46,617 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.4s | 机械臂 J1: -0.05062025-07-07 16:49:46,649 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.3s | 机械臂 J1: -0.05062025-07-07 16:49:46,686 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.3s | 机械臂 J1: -0.05062025-07-07 16:49:46,718 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.3s | 机械臂 J1: -0.05062025-07-07 16:49:46,750 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.2s | 机械臂 J1: -0.05062025-07-07 16:49:46,787 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.2s | 机械臂 J1: -0.05072025-07-07 16:49:46,813 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.2s | 机械臂 J1: -0.05062025-07-07 16:49:46,850 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.1s | 机械臂 J1: -0.05062025-07-07 16:49:46,887 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.1s | 机械臂 J1: -0.05062025-07-07 16:49:46,919 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.1s | 机械臂 J1: -0.05072025-07-07 16:49:46,951 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.0s | 机械臂 J1: -0.05062025-07-07 16:49:46,988 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+录制中 [组 2/2] | 剩余时间: 0.0s | 机械臂 J1: -0.05072025-07-07 16:49:47,015 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
+2025-07-07 16:49:47,017 - ProcessManager - MainProcess - INFO - 已设置保存模式为 False。
+
+2025-07-07 16:49:47,017 - EpisodeRunner - MainProcess - INFO - 第 2 组录制完成。
+2025-07-07 16:49:47,017 - MainApp - MainProcess - INFO - ============================================================
+2025-07-07 16:49:47,017 - MainApp - MainProcess - INFO - 所有录制任务已全部完成！
+2025-07-07 16:49:47,017 - MainApp - MainProcess - INFO - 正在关闭所有设备和进程...
+2025-07-07 16:49:47,017 - ProcessManager - MainProcess - INFO - 已设置保存模式为 False。
+2025-07-07 16:49:47,018 - ProcessManager - MainProcess - INFO - 正在停止所有进程...
+2025-07-07 16:49:47,018 - ProcessManager - MainProcess - INFO - 等待进程 'ArmProcess' 结束...
+2025-07-07 16:49:47,018 - RecordProcess - DataRecorderProcess - INFO - 录制进程已结束。
+2025-07-07 16:49:47,020 - SyncProcess - SyncProcess - INFO - 进程已结束。
+2025-07-07 16:49:47,020 - ArmController - ArmProcess - INFO - 断开机械臂和夹爪连接...
+2025-07-07 16:49:47,020 - ArmController - ArmProcess - INFO - 正在停止机器人伺服和脚本...
+2025-07-07 16:49:47,036 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 正在断开摄像头 'head_realsenseD435I' 的连接
+2025-07-07 16:49:47,085 - ArmController - ArmProcess - ERROR - 断开连接时出错: 'RobotiqGripper' object has no attribute 'stop'
+2025-07-07 16:49:47,110 - DataRouterProcess - DataRouterProcess - INFO - 进程已结束。
+2025-07-07 16:49:47,511 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 进程已结束。
+2025-07-07 16:49:48,088 - ArmController - ArmProcess - INFO - 连接已安全断开。
+2025-07-07 16:49:48,088 - ArmProcess - ArmProcess - INFO - 进程已结束。
+2025-07-07 16:49:48,093 - ProcessManager - MainProcess - INFO - 等待进程 'CameraHeadRealsensed435IProcess' 结束...
+2025-07-07 16:49:51,097 - ProcessManager - MainProcess - WARNING - 进程 'CameraHeadRealsensed435IProcess' 未在3秒内响应，强制终止。
+2025-07-07 16:49:51,118 - ProcessManager - MainProcess - INFO - 所有进程已停止。
+2025-07-07 16:49:51,118 - GelloController - MainProcess - INFO - Gello控制器断开连接。
+2025-07-07 16:49:51,122 - MainApp - MainProcess - INFO - 应用程序已干净地退出。
