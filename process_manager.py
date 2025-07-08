@@ -1,15 +1,14 @@
-# process_manager.py
+# process_manager.py (最终修正版 - 增强摄像头日志)
 
 #!/usr/bin/env python3
 # coding=utf-8
 
 """
-进程管理器模块 (最终版，含健康检查)
+进程管理器模块 (LeRobot 兼容版)
 =====================================
 负责多进程架构下的进程创建、通信和数据同步。
-该模块现在依赖于外部的 'camera_manager.py' 和 'ur_control.py' 来处理所有硬件交互。
-新增了 check_processes_health 方法用于监控核心进程状态。
-数据保存格式已修改为兼容 diffusion-policy 的 Zarr+MP4 格式。
+数据保存格式已修改为与 LeRobotDataset 兼容 (Parquet + MP4/PNG)。
+录制逻辑由外部的 'lerobot_recorder.py' 处理。
 """
 
 import sys
@@ -23,13 +22,8 @@ import numpy as np
 from queue import Empty
 import json
 from pathlib import Path
+from lerobot_recorder import lerobot_record_process_worker
 
-import zarr
-try:
-    import imageio
-except ImportError:
-    logging.critical("无法导入 'imageio'。请运行 'pip install imageio imageio-ffmpeg'。")
-    sys.exit(1)
 
 try:
     from camera_manager import Camera, load_camera_config
@@ -46,7 +40,7 @@ except ImportError:
 try:
     import cv2
 except ImportError:
-    logging.warning("OpenCV (cv2) 未安装。图像显示功能将不可用，但保存功能仍可通过 imageio 工作。")
+    logging.warning("OpenCV (cv2) 未安装。图像显示功能将不可用。")
     cv2 = None
 
 logging.basicConfig(level=logging.INFO,
@@ -91,8 +85,10 @@ class ProcessManager:
         self.shared_state: DictProxy = self.manager.dict()
         self.shared_state['running'] = False
         self.shared_state['sync_data'] = None
-        self.shared_state['save_mode'] = False
-        self.shared_state['save_path'] = None
+        self.shared_state['episode_active'] = False
+        self.shared_state['dataset_path'] = None
+        self.shared_state['last_action'] = None
+        self.shared_state['recorder_error'] = None
 
     def _load_main_config(self) -> bool:
         try:
@@ -125,14 +121,15 @@ class ProcessManager:
             self.logger.info(f"正在启动所有进程 (模式: {self.mode})...")
             self.shared_state['running'] = True
             
-            recorder_args = (self.save_queue, self.stop_event, list(self.camera_queues.keys()), self.shared_state, self.video_fps)
+            recorder_args = (self.save_queue, self.stop_event, self.shared_state)
 
             all_processes_to_start = {
                 'arm': (self._arm_process_worker, (self.ur_gripper_config_file, self.debug_mode, self.arm_queue, self.action_queue, self.stop_event)),
                 'sync': (self._sync_process_worker, (self.arm_queue, self.camera_queues, self.sync_queue, self.stop_event)),
                 'data_router': (self._data_router_process_worker, (self.mode, self.sync_queue, self.display_queue, self.save_queue, self.stop_event, self.shared_state)),
-                'data_recorder': (self._data_record_process_worker, recorder_args)
+                'data_recorder': (lerobot_record_process_worker, recorder_args)
             }
+            
             for cam_config in self.camera_configs:
                 cam_name = cam_config['name']
                 all_processes_to_start[f'camera_{cam_name}'] = (self._camera_process_worker, (cam_config, self.debug_mode, self.camera_queues[cam_name], self.stop_event))
@@ -195,10 +192,8 @@ class ProcessManager:
             return None
 
     def send_action(self, action: np.ndarray) -> None:
-        """将动作指令发送到 ArmProcess。"""
         if not self.shared_state.get('running', False): return
         try:
-            # 使用非阻塞的put，如果队列满了就丢弃旧的动作
             if self.action_queue.full():
                 self.action_queue.get_nowait()
             self.action_queue.put_nowait(action)
@@ -207,19 +202,16 @@ class ProcessManager:
         except Exception as e:
             self.logger.warning(f"发送动作时出错: {e}")
 
-    def start_save(self, save_path: str) -> None:
+    def start_episode(self) -> None:
         if not self.shared_state.get('running', False): return
-        save_path_obj = Path(save_path)
-        save_path_obj.mkdir(parents=True, exist_ok=True)
-        self.shared_state['save_path'] = str(save_path_obj.resolve())
-        self.shared_state['save_mode'] = True
-        self.logger.info(f"已设置保存模式为 True，路径: {self.shared_state['save_path']}")
+        self.shared_state['episode_active'] = True
+        self.logger.info("已发送开始 episode 指令。")
 
-    def stop_save(self) -> None:
+    def stop_episode(self) -> None:
         if not self.shared_state.get('running', False): return
-        self.shared_state['save_mode'] = False
-        self.logger.info("已设置保存模式为 False。")
-        
+        self.shared_state['episode_active'] = False
+        self.logger.info("已发送停止 episode 指令。")
+
     @staticmethod
     def _arm_process_worker(
         ur_gripper_config_path: str, 
@@ -265,6 +257,7 @@ class ProcessManager:
                 arm_controller.disconnect()
             logger.info("进程已结束。")
 
+    # --- MODIFIED: _camera_process_worker 方法已被修改，增加了详细日志 ---
     @staticmethod
     def _camera_process_worker(camera_config: Dict[str, Any], debug_mode: bool, output_queue: Queue, stop_event: Event) -> None:
         cam_name = camera_config["name"]
@@ -277,9 +270,16 @@ class ProcessManager:
                 logger.error("硬件连接失败，进程将退出。")
                 return
             logger.info("摄像头已连接，开始数据采集。")
+            
+            # --- 新增日志计数器 ---
+            frame_count = 0
+            
             while not stop_event.is_set():
                 frame, timestamp = camera.capture_frame()
+                
                 if frame is None:
+                    # --- 新增日志 ---
+                    logger.warning("capture_frame() 返回了一个空帧，跳过此帧。")
                     if not camera.is_connected:
                         logger.error("连接已断开，尝试重新连接...")
                         if not camera.connect():
@@ -287,11 +287,21 @@ class ProcessManager:
                             break
                     time.sleep(0.05)
                     continue
+                    
+                # --- 新增日志 ---
+                frame_count += 1
+                if frame_count % 30 == 0: # 每隔约1秒打印一次
+                    logger.info(f"成功捕获第 {frame_count} 帧并准备放入队列。")
+
                 packet = DataPacket(cam_name, timestamp, frame)
                 try:
-                    if output_queue.full(): output_queue.get_nowait()
+                    if output_queue.full(): 
+                        # --- 新增日志 ---
+                        logger.warning("摄像头队列已满，正在丢弃最旧的帧。")
+                        output_queue.get_nowait()
                     output_queue.put(packet, block=False)
-                except Empty: pass
+                except Empty: 
+                    pass
         except Exception as e:
             logger.exception(f"进程发生未捕获的异常: {e}")
         finally:
@@ -307,6 +317,8 @@ class ProcessManager:
         
         ARM_BUFFER_SIZE, CAMERA_BUFFER_SIZE = 30, 60
         CAM_MAX_TIME_DIFF, ARM_MAX_TIME_DIFF = 0.05, 0.05
+        
+        log_counter = 0
 
         try:
             while not stop_event.is_set():
@@ -317,31 +329,40 @@ class ProcessManager:
                 arm_buffer = arm_buffer[-ARM_BUFFER_SIZE:]
                 for name in camera_buffers: camera_buffers[name] = camera_buffers[name][-CAMERA_BUFFER_SIZE:]
 
+                log_counter += 1
+                if log_counter % 1000 == 0:
+                    buffer_lengths = {name: len(buf) for name, buf in camera_buffers.items()}
+                    buffer_lengths['arm'] = len(arm_buffer)
+                    logger.info(f"SyncProcess 缓冲区状态 (长度): {buffer_lengths}")
+                
                 if not arm_buffer or any(not buf for buf in camera_buffers.values()):
-                    time.sleep(0.005); continue
+                    time.sleep(0.005)
+                    continue
 
-                ref_cam_name = list(camera_buffers.keys())[0]
+                ref_cam_name = list(camera_queues.keys())[0]
                 
                 for ref_packet in reversed(camera_buffers[ref_cam_name]):
                     t_ref = ref_packet.timestamp
-                    current_selection = {ref_cam_name: ref_packet}
                     
+                    current_cam_selection = {ref_cam_name: ref_packet}
                     all_cams_matched = True
-                    for other_name in list(camera_buffers.keys())[1:]:
-                        match = min(camera_buffers[other_name], key=lambda p: abs(p.timestamp - t_ref), default=None)
+                    for other_cam_name in list(camera_queues.keys())[1:]:
+                        match = min(camera_buffers[other_cam_name], key=lambda p: abs(p.timestamp - t_ref), default=None)
                         if match and abs(match.timestamp - t_ref) <= CAM_MAX_TIME_DIFF:
-                            current_selection[other_name] = match
+                            current_cam_selection[other_cam_name] = match
                         else:
-                            all_cams_matched = False; break
+                            all_cams_matched = False
+                            break
                     
                     if all_cams_matched:
-                        avg_cam_ts = np.mean([p.timestamp for p in current_selection.values()])
+                        avg_cam_ts = np.mean([p.timestamp for p in current_cam_selection.values()])
                         closest_arm_packet = min(arm_buffer, key=lambda p: abs(p.timestamp - avg_cam_ts), default=None)
                         
                         if closest_arm_packet and abs(closest_arm_packet.timestamp - avg_cam_ts) <= ARM_MAX_TIME_DIFF:
                             sync_data = {
-                                'timestamp': avg_cam_ts, 'arm_data': closest_arm_packet.data,
-                                'images': {name: packet.data for name, packet in current_selection.items()}
+                                'timestamp': avg_cam_ts,
+                                'arm_data': closest_arm_packet.data,
+                                'images': {name: packet.data for name, packet in current_cam_selection.items()}
                             }
                             
                             try:
@@ -349,10 +370,13 @@ class ProcessManager:
                                 output_queue.put(sync_data, block=False)
                                 
                                 arm_buffer = [p for p in arm_buffer if p.timestamp > closest_arm_packet.timestamp]
-                                for name, p in current_selection.items():
-                                    camera_buffers[name] = [cb for cb in camera_buffers[name] if cb.timestamp > p.timestamp]
+                                for name, p_sel in current_cam_selection.items():
+                                    camera_buffers[name] = [p for p in camera_buffers[name] if p.timestamp > p_sel.timestamp]
+                                
                                 break
-                            except Empty: pass
+                            except Empty: 
+                                pass
+                
                 time.sleep(0.002)
         except Exception as e:
             logger.exception(f"进程发生未捕获的异常: {e}")
@@ -367,94 +391,16 @@ class ProcessManager:
             while not stop_event.is_set():
                 try:
                     sync_data = sync_queue.get(timeout=0.1)
+                    
                     if display_queue.full(): display_queue.get_nowait()
                     display_queue.put(sync_data, block=False)
-                    if shared_state.get('save_mode', False):
+                    
+                    if shared_state.get('episode_active', False):
                         if save_queue.full(): save_queue.get_nowait()
                         save_queue.put(sync_data, block=False)
+                        
                 except Empty: continue
         except Exception as e:
             logger.exception(f"进程发生未捕获的异常: {e}")
         finally:
             logger.info("进程已结束。")
-
-    @staticmethod
-    def _data_record_process_worker(save_queue: Queue, stop_event: Event, camera_names: List[str], shared_state: DictProxy, video_fps: int) -> None:
-        logger = logging.getLogger("RecordProcess")
-        logger.info("进程已启动，等待保存指令。")
-        
-        zarr_root = None
-        video_writers = {}
-        data_buffer = []
-
-        # 使用共享状态来传递动作
-        shared_state['last_action'] = None
-
-        while not stop_event.is_set():
-            try:
-                # 检查是否开始/停止保存
-                if shared_state.get('save_mode', False) and zarr_root is None:
-                    save_path = Path(shared_state['save_path'])
-                    logger.info(f"开始新的录制会话，路径: {save_path}")
-                    zarr_root = zarr.open(str(save_path / 'episode_data.zarr'), 'w')
-                    # 初始化 Zarr 数组
-                    zarr_root.create_dataset('timestamps', shape=(0,), chunks=(1,), dtype='f8')
-                    zarr_root.create_dataset('joint_state', shape=(0, 7), chunks=(1, 7), dtype='f8')
-                    zarr_root.create_dataset('action', shape=(0, 7), chunks=(1, 7), dtype='f8')
-
-                    # 初始化视频写入器
-                    for cam_name in camera_names:
-                        video_path = str(save_path / f'{cam_name}.mp4')
-                        video_writers[cam_name] = imageio.get_writer(video_path, fps=video_fps)
-                    data_buffer = []
-
-                elif not shared_state.get('save_mode', False) and zarr_root is not None:
-                    logger.info("停止录制会话，正在清空缓冲区并关闭文件...")
-                    if data_buffer:
-                        timestamps = np.array([d['timestamp'] for d in data_buffer])
-                        joint_states = np.array([d['arm_data']['joint_state'] for d in data_buffer])
-                        actions = np.array([d['action'] for d in data_buffer])
-
-                        zarr_root['timestamps'].append(timestamps)
-                        zarr_root['joint_state'].append(joint_states)
-                        zarr_root['action'].append(actions)
-
-                    zarr_root = None
-                    for writer in video_writers.values():
-                        writer.close()
-                    video_writers = {}
-                    logger.info("文件已关闭。")
-
-                # 处理数据队列
-                if zarr_root is not None:
-                    try:
-                        sync_data = save_queue.get_nowait()
-                        
-                        action = shared_state.get('last_action')
-                        if action is None:
-                            action = np.zeros(7)
-                        
-                        sync_data['action'] = action
-                        data_buffer.append(sync_data)
-                        
-                        for cam_name, image in sync_data['images'].items():
-                            if cam_name in video_writers:
-                                video_writers[cam_name].append_data(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-                        
-                        if len(data_buffer) >= 100:
-                            timestamps = np.array([d['timestamp'] for d in data_buffer])
-                            joint_states = np.array([d['arm_data']['joint_state'] for d in data_buffer])
-                            actions = np.array([d['action'] for d in data_buffer])
-
-                            zarr_root['timestamps'].append(timestamps)
-                            zarr_root['joint_state'].append(joint_states)
-                            zarr_root['action'].append(actions)
-                            data_buffer = []
-
-                    except Empty:
-                        time.sleep(0.001)
-            except Exception as e:
-                logger.error(f"录制进程发生错误: {e}", exc_info=True)
-                time.sleep(1)
-        
-        logger.info("录制进程已结束。")

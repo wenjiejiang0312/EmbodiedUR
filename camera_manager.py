@@ -1,4 +1,5 @@
 import cv2
+import pyrealsense2 as rs
 import time
 import logging
 import threading
@@ -7,12 +8,6 @@ import json
 from typing import Dict, List, Tuple, Optional, Any, Union
 from pathlib import Path
 
-try:
-    import pyrealsense2 as rs
-except ImportError:
-    rs = None
-    logging.warning("pyrealsense2 库未安装，RealSense 相机功能将不可用。")
-    logging.warning("请运行 'pip install pyrealsense2' 进行安装。")
 
 
 class Camera:
@@ -21,7 +16,6 @@ class Camera:
     支持标准 USB 摄像头 (OpenCV) 和 Intel RealSense 摄像头 (通过序列号)。
     """
     
-    # --- MODIFIED: 更新 __init__ 签名以接受 'type' 参数 ---
     def __init__(self, name: str, camera_id: Union[int, str], type: str = 'opencv', width: int = 640, height: int = 480, fps: int = 30):
         """
         初始化摄像头
@@ -42,7 +36,7 @@ class Camera:
         self.height = height
         self.fps = fps
         
-        # --- MODIFIED: 根据 'type' 判断摄像头类型 ---
+
         self.is_realsense = (self.type == 'realsense')
         if self.is_realsense:
             if rs is None:
@@ -75,15 +69,12 @@ class Camera:
             self.disconnect()
             return False
 
-    # --- MODIFIED: 更新 _connect_realsense 以使用序列号 ---
     def _connect_realsense(self) -> bool:
-        """内部方法：连接到指定序列号的 RealSense 摄像头"""
         self.logger.info(f"正在连接 RealSense 摄像头, 序列号: {self.camera_id}...")
         try:
             self.rs_pipeline = rs.pipeline()
             self.rs_config = rs.config()
             
-            # 关键步骤：启用指定序列号的设备
             self.rs_config.enable_device(str(self.camera_id))
             
             # 配置流
@@ -107,7 +98,6 @@ class Camera:
             self.is_connected = True
             return True
         except RuntimeError as e:
-            # 捕获更具体的 RealSense 错误
             self.logger.error(f"连接 RealSense ({self.camera_id}) 失败: {e}")
             self.logger.error("请检查: 1. 序列号是否正确？ 2. 相机是否被其他程序占用？ 3. 相机是否已连接？")
             if self.rs_pipeline: self.rs_pipeline = None
@@ -121,7 +111,6 @@ class Camera:
 
 
     def _connect_opencv(self) -> bool:
-        # (这部分代码保持不变)
         self.logger.info(f"正在连接标准摄像头: {self.camera_id}")
         self.cap = cv2.VideoCapture(self.camera_id)
         
@@ -139,10 +128,8 @@ class Camera:
             self.cap.release()
             return False
         self.is_connected = True
-        # ... (其余部分省略，与之前相同)
         return True
 
-    # 其余的 Camera 类方法 (disconnect, capture_frame, etc.) 保持不变
 
     def disconnect(self) -> None:
         """断开与摄像头的连接"""
@@ -195,8 +182,6 @@ class Camera:
                 self.logger.error("RealSense 帧超时，可能需要重置设备。")
             return None, 0.0
     
-    # ... (get_resolution, set_resolution 等方法保持不变)
-
 
 class CameraManager:
     """摄像头管理类，负责管理多个摄像头"""
@@ -206,7 +191,7 @@ class CameraManager:
         self.cameras = {}
         self.logger.info("初始化摄像头管理器")
         
-    # --- MODIFIED: 更新 add_camera 签名以匹配 Camera ---
+
     def add_camera(self, name: str, camera_id: Union[int, str], type: str = 'opencv', width: int = 640, height: int = 480, fps: int = 30) -> bool:
         """
         添加摄像头
@@ -216,7 +201,6 @@ class CameraManager:
             return False
             
         try:
-            # --- MODIFIED: 将所有参数传递给 Camera 构造函数 ---
             camera = Camera(name=name, camera_id=camera_id, type=type, width=width, height=height, fps=fps)
             self.cameras[name] = camera
             self.logger.info(f"添加摄像头: {name}")
@@ -224,11 +208,9 @@ class CameraManager:
         except Exception as e:
             self.logger.error(f"添加摄像头 '{name}' 时出错: {e}")
             return False
-            
-    # ... (CameraManager 的其余方法保持不变, 因为主程序中的 `**cam_conf` 会自动处理新参数)
 
 
-# --- JSON 配置加载函数需要稍作修改以验证 'type' 字段 ---
+
 def load_camera_config(config_path: Union[str, Path]) -> Optional[List[Dict[str, Any]]]:
     """从 JSON 文件加载摄像头配置"""
     config_path = Path(config_path)
@@ -249,13 +231,11 @@ def load_camera_config(config_path: Union[str, Path]) -> Optional[List[Dict[str,
                 logging.error(f"配置文件中第 {i+1} 个摄像头配置不是字典格式。")
                 return None
             
-            # --- MODIFIED: 更新验证逻辑 ---
             required_keys = ["name", "camera_id", "width", "height", "fps"]
             if not all(key in cam_config for key in required_keys):
                 logging.error(f"配置 {i+1} 缺少必要字段。需要: {required_keys}, 当前: {cam_config.keys()}")
                 return None
             
-            # 自动为旧格式的配置添加 'type'='opencv'
             if 'type' not in cam_config:
                 cam_config['type'] = 'opencv'
                 logging.warning(f"配置 '{cam_config['name']}' 未指定 'type'，默认为 'opencv'")

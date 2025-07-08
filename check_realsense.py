@@ -18,7 +18,7 @@ def main():
     print("=" * 50)
 
     try:
-        # 创建一个上下文对象。这是与 RealSense 设备交互的起点。
+        # 创建一个上下文对象
         context = rs.context()
         
         # 查询连接到系统的设备列表

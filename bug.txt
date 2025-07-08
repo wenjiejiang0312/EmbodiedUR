@@ -1,79 +1,226 @@
- 'pos'
-录制中 [组 2/2] | 剩余时间: 1.8s | 机械臂 J1: -0.05072025-07-07 16:49:45,246 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.7s | 机械臂 J1: -0.05062025-07-07 16:49:45,283 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.7s | 机械臂 J1: -0.05062025-07-07 16:49:45,321 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.7s | 机械臂 J1: -0.05062025-07-07 16:49:45,347 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.6s | 机械臂 J1: -0.05062025-07-07 16:49:45,385 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.6s | 机械臂 J1: -0.05062025-07-07 16:49:45,417 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.6s | 机械臂 J1: -0.05072025-07-07 16:49:45,449 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.5s | 机械臂 J1: -0.05062025-07-07 16:49:45,481 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.5s | 机械臂 J1: -0.05062025-07-07 16:49:45,518 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.5s | 机械臂 J1: -0.05072025-07-07 16:49:45,545 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.4s | 机械臂 J1: -0.05062025-07-07 16:49:45,582 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.4s | 机械臂 J1: -0.05072025-07-07 16:49:45,614 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.4s | 机械臂 J1: -0.05072025-07-07 16:49:45,646 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.3s | 机械臂 J1: -0.05062025-07-07 16:49:45,683 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.3s | 机械臂 J1: -0.05062025-07-07 16:49:45,720 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.3s | 机械臂 J1: -0.05062025-07-07 16:49:45,747 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.2s | 机械臂 J1: -0.05062025-07-07 16:49:45,784 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.2s | 机械臂 J1: -0.05072025-07-07 16:49:45,816 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.2s | 机械臂 J1: -0.05062025-07-07 16:49:45,848 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.1s | 机械臂 J1: -0.05072025-07-07 16:49:45,885 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.1s | 机械臂 J1: -0.05062025-07-07 16:49:45,917 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.1s | 机械臂 J1: -0.05062025-07-07 16:49:45,949 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.0s | 机械臂 J1: -0.05072025-07-07 16:49:45,980 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.0s | 机械臂 J1: -0.05062025-07-07 16:49:46,018 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 1.0s | 机械臂 J1: -0.05072025-07-07 16:49:46,049 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.9s | 机械臂 J1: -0.05062025-07-07 16:49:46,081 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.9s | 机械臂 J1: -0.05062025-07-07 16:49:46,118 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.9s | 机械臂 J1: -0.05062025-07-07 16:49:46,150 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.8s | 机械臂 J1: -0.05062025-07-07 16:49:46,182 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.8s | 机械臂 J1: -0.05062025-07-07 16:49:46,214 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.8s | 机械臂 J1: -0.05062025-07-07 16:49:46,251 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.7s | 机械臂 J1: -0.05062025-07-07 16:49:46,283 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.7s | 机械臂 J1: -0.05062025-07-07 16:49:46,315 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.7s | 机械臂 J1: -0.05062025-07-07 16:49:46,352 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.6s | 机械臂 J1: -0.05062025-07-07 16:49:46,389 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.6s | 机械臂 J1: -0.05062025-07-07 16:49:46,415 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.6s | 机械臂 J1: -0.05062025-07-07 16:49:46,453 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.5s | 机械臂 J1: -0.05062025-07-07 16:49:46,484 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.5s | 机械臂 J1: -0.05062025-07-07 16:49:46,516 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.5s | 机械臂 J1: -0.05062025-07-07 16:49:46,548 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.4s | 机械臂 J1: -0.05062025-07-07 16:49:46,585 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.4s | 机械臂 J1: -0.05062025-07-07 16:49:46,617 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.4s | 机械臂 J1: -0.05062025-07-07 16:49:46,649 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.3s | 机械臂 J1: -0.05062025-07-07 16:49:46,686 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.3s | 机械臂 J1: -0.05062025-07-07 16:49:46,718 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.3s | 机械臂 J1: -0.05062025-07-07 16:49:46,750 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.2s | 机械臂 J1: -0.05062025-07-07 16:49:46,787 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.2s | 机械臂 J1: -0.05072025-07-07 16:49:46,813 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.2s | 机械臂 J1: -0.05062025-07-07 16:49:46,850 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.1s | 机械臂 J1: -0.05062025-07-07 16:49:46,887 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.1s | 机械臂 J1: -0.05062025-07-07 16:49:46,919 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.1s | 机械臂 J1: -0.05072025-07-07 16:49:46,951 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.0s | 机械臂 J1: -0.05062025-07-07 16:49:46,988 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-录制中 [组 2/2] | 剩余时间: 0.0s | 机械臂 J1: -0.05072025-07-07 16:49:47,015 - ArmController - ArmProcess - ERROR - 执行动作时出错: RobotiqGripper.move() got an unexpected keyword argument 'pos'
-2025-07-07 16:49:47,017 - ProcessManager - MainProcess - INFO - 已设置保存模式为 False。
+(recoder) g@g-TG558V3:~/jwj/EmbodiedUR (1)$ python main_app.py 
+请输入要录制的数据集总组数: 2
+请输入每一组录制的固定时长（秒）: 20
+2025-07-08 19:43:59,168 - MainApp - MainProcess - INFO - 计划任务: 录制 2 组数据，每组 20 秒。
+2025-07-08 19:43:59,168 - MainApp - MainProcess - INFO - 数据将保存在: '/home/g/jwj/EmbodiedUR (1)/recorded_data/my-ur5-gello-dataset'
+2025-07-08 19:43:59,169 - MainApp - MainProcess - INFO - 正在初始化 ProcessManager...
+2025-07-08 19:43:59,169 - ProcessManager - MainProcess - INFO - 主配置加载成功: 机器人配置='ur_gripper_config.json', 摄像头配置='camera_config.json'
+2025-07-08 19:43:59,188 - MainApp - MainProcess - INFO - 准备数据集配置...
+2025-07-08 19:43:59,189 - MainApp - MainProcess - INFO - 数据集配置已传递给录制进程。
+2025-07-08 19:43:59,189 - MainApp - MainProcess - INFO - 正在启动所有后台进程...
+2025-07-08 19:43:59,189 - ProcessManager - MainProcess - INFO - 正在启动所有进程 (模式: record)...
+2025-07-08 19:43:59,198 - ArmProcess - ArmProcess - INFO - 进程已启动。
+2025-07-08 19:43:59,199 - ArmController - ArmProcess - INFO - 初始化UR5机械臂和Robotiq夹爪控制器，从配置文件 'ur_gripper_config.json' 读取配置。
+2025-07-08 19:43:59,199 - ArmController - ArmProcess - INFO - 成功加载UR5和夹爪配置: UR5 IP=192.168.1.198, Gripper IP=192.168.1.198, Port=63352
+2025-07-08 19:43:59,199 - ArmController - ArmProcess - INFO - 正在连接UR5机械臂 (192.168.1.198)...
+2025-07-08 19:43:59,201 - SyncProcess - SyncProcess - INFO - 进程已启动。
+2025-07-08 19:43:59,204 - DataRouterProcess - DataRouterProcess - INFO - 进程已启动。
+2025-07-08 19:43:59,207 - ProcessManager - MainProcess - INFO - 所有进程 (4个) 已启动。
+2025-07-08 19:43:59,207 - MainApp - MainProcess - INFO - 所有进程已成功启动。等待硬件初始化 (5秒)...
+2025-07-08 19:43:59,207 - LeRobotRecordProcess - DataRecorderProcess - INFO - 进程已启动，等待指令。
+2025-07-08 19:43:59,210 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 进程已启动。
+2025-07-08 19:43:59,211 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 已配置为 RealSense 摄像头, 序列号: 334622072959
+2025-07-08 19:43:59,211 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 初始化摄像头: Name=head_realsenseD435I, Type=realsense, ID=334622072959, Res=640x480, FPS=30
+2025-07-08 19:43:59,211 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 正在连接 RealSense 摄像头, 序列号: 334622072959...
+2025-07-08 19:43:59,250 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - RealSense 摄像头 (334622072959) 连接成功。
+2025-07-08 19:43:59,250 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 请求分辨率/FPS: 640x480@30FPS
+2025-07-08 19:43:59,250 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 实际分辨率/FPS: 640x480@30FPS
+2025-07-08 19:43:59,850 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 摄像头已连接，开始数据采集。
+2025-07-08 19:44:00,396 - ArmController - ArmProcess - INFO - UR5 RTDE连接成功。
+2025-07-08 19:44:00,396 - ArmController - ArmProcess - INFO - 正在连接Robotiq夹爪 (192.168.1.198:63352)...
+2025-07-08 19:44:00,397 - ArmController - ArmProcess - INFO - 正在激活夹爪 (auto_calibrate=False)...
+2025-07-08 19:44:00,850 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 30 帧并准备放入队列。
+2025-07-08 19:44:01,851 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 60 帧并准备放入队列。
+2025-07-08 19:44:01,897 - ArmController - ArmProcess - INFO - 夹爪已成功激活。
+2025-07-08 19:44:01,897 - ArmProcess - ArmProcess - INFO - 机械臂已连接，进入主循环。
+2025-07-08 19:44:02,852 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 90 帧并准备放入队列。
+2025-07-08 19:44:03,853 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 120 帧并准备放入队列。
+2025-07-08 19:44:04,208 - MainApp - MainProcess - INFO - 获取机器人初始关节状态...
+2025-07-08 19:44:04,211 - MainApp - MainProcess - INFO - 正在初始化 GelloController...
+2025-07-08 19:44:04,211 - GelloController - MainProcess - INFO - 初始化Gello控制器，端口: /dev/ttyUSB0
+2025-07-08 19:44:04,211 - GelloController - MainProcess - INFO - 正在连接到Gello设备...
+attempting to connect to port: /dev/ttyUSB0
+2025-07-08 19:44:04,339 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 3}
+2025-07-08 19:44:04,534 - GelloController - MainProcess - INFO - Gello设备连接并初始化成功。
+2025-07-08 19:44:04,535 - MainApp - MainProcess - INFO - 健康检查通过，准备开始数据采集流程...
+2025-07-08 19:44:04,536 - EpisodeRunner - MainProcess - INFO - ============================================================
+2025-07-08 19:44:04,536 - EpisodeRunner - MainProcess - INFO - 准备开始第 1 组录制 (共 2 组)。
+2025-07-08 19:44:04,536 - EpisodeRunner - MainProcess - INFO - 本组录制时长: 20 秒。
 
-2025-07-07 16:49:47,017 - EpisodeRunner - MainProcess - INFO - 第 2 组录制完成。
-2025-07-07 16:49:47,017 - MainApp - MainProcess - INFO - ============================================================
-2025-07-07 16:49:47,017 - MainApp - MainProcess - INFO - 所有录制任务已全部完成！
-2025-07-07 16:49:47,017 - MainApp - MainProcess - INFO - 正在关闭所有设备和进程...
-2025-07-07 16:49:47,017 - ProcessManager - MainProcess - INFO - 已设置保存模式为 False。
-2025-07-07 16:49:47,018 - ProcessManager - MainProcess - INFO - 正在停止所有进程...
-2025-07-07 16:49:47,018 - ProcessManager - MainProcess - INFO - 等待进程 'ArmProcess' 结束...
-2025-07-07 16:49:47,018 - RecordProcess - DataRecorderProcess - INFO - 录制进程已结束。
-2025-07-07 16:49:47,020 - SyncProcess - SyncProcess - INFO - 进程已结束。
-2025-07-07 16:49:47,020 - ArmController - ArmProcess - INFO - 断开机械臂和夹爪连接...
-2025-07-07 16:49:47,020 - ArmController - ArmProcess - INFO - 正在停止机器人伺服和脚本...
-2025-07-07 16:49:47,036 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 正在断开摄像头 'head_realsenseD435I' 的连接
-2025-07-07 16:49:47,085 - ArmController - ArmProcess - ERROR - 断开连接时出错: 'RobotiqGripper' object has no attribute 'stop'
-2025-07-07 16:49:47,110 - DataRouterProcess - DataRouterProcess - INFO - 进程已结束。
-2025-07-07 16:49:47,511 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 进程已结束。
-2025-07-07 16:49:48,088 - ArmController - ArmProcess - INFO - 连接已安全断开。
-2025-07-07 16:49:48,088 - ArmProcess - ArmProcess - INFO - 进程已结束。
-2025-07-07 16:49:48,093 - ProcessManager - MainProcess - INFO - 等待进程 'CameraHeadRealsensed435IProcess' 结束...
-2025-07-07 16:49:51,097 - ProcessManager - MainProcess - WARNING - 进程 'CameraHeadRealsensed435IProcess' 未在3秒内响应，强制终止。
-2025-07-07 16:49:51,118 - ProcessManager - MainProcess - INFO - 所有进程已停止。
-2025-07-07 16:49:51,118 - GelloController - MainProcess - INFO - Gello控制器断开连接。
-2025-07-07 16:49:51,122 - MainApp - MainProcess - INFO - 应用程序已干净地退出。
+实时预览已启动。请操纵Gello将机器人移动到起始位置。
+将焦点置于任意摄像头窗口上，然后按 's' 键开始录制，按 'q' 键退出整个程序。
+2025-07-08 19:44:04,853 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 150 帧并准备放入队列。
+2025-07-08 19:44:05,854 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 180 帧并准备放入队列。
+2025-07-08 19:44:06,855 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 210 帧并准备放入队列。
+
+检测到 's' 键，准备开始录制...
+倒计时开始... 3 2025-07-08 19:44:07,855 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 240 帧并准备放入队列。
+倒计时开始... 2 2025-07-08 19:44:08,856 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 270 帧并准备放入队列。
+2025-07-08 19:44:09,244 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 4}
+倒计时开始... 1 2025-07-08 19:44:09,857 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 300 帧并准备放入队列。
+录制开始！                    
+2025-07-08 19:44:10,466 - ProcessManager - MainProcess - INFO - 已发送开始 episode 指令。
+录制中 [组 1/2] | 剩余时间: 19.9s | 机械臂 J1: -0.16572025-07-08 19:44:10,533 - LeRobotRecordProcess - DataRecorderProcess - INFO - 检测到开始指令，清空缓冲区并开始缓存数据帧。
+录制中 [组 1/2] | 剩余时间: 19.6s | 机械臂 J1: -0.16582025-07-08 19:44:10,858 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 330 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 18.6s | 机械臂 J1: -0.16592025-07-08 19:44:11,858 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 360 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 17.6s | 机械臂 J1: -0.16572025-07-08 19:44:12,859 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 390 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 16.6s | 机械臂 J1: -0.16482025-07-08 19:44:13,860 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 420 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 16.3s | 机械臂 J1: -0.15022025-07-08 19:44:14,149 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 2}
+录制中 [组 1/2] | 剩余时间: 15.6s | 机械臂 J1: -0.12662025-07-08 19:44:14,861 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 450 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 14.6s | 机械臂 J1: 0.38982025-07-08 19:44:15,861 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 480 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 13.6s | 机械臂 J1: 0.56692025-07-08 19:44:16,862 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 510 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 12.6s | 机械臂 J1: 0.75422025-07-08 19:44:17,863 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 540 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 11.6s | 机械臂 J1: 0.74002025-07-08 19:44:18,863 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 570 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 11.4s | 机械臂 J1: 0.72122025-07-08 19:44:19,053 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 2}
+录制中 [组 1/2] | 剩余时间: 10.6s | 机械臂 J1: 0.69482025-07-08 19:44:19,864 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 600 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 9.6s | 机械臂 J1: 0.69362025-07-08 19:44:20,865 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 630 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 8.6s | 机械臂 J1: 0.62172025-07-08 19:44:21,866 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 660 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 7.6s | 机械臂 J1: 0.40622025-07-08 19:44:22,866 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 690 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 6.6s | 机械臂 J1: 0.05712025-07-08 19:44:23,867 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 720 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 6.5s | 机械臂 J1: 0.02532025-07-08 19:44:23,958 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 3}
+录制中 [组 1/2] | 剩余时间: 5.6s | 机械臂 J1: -0.06052025-07-08 19:44:24,868 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 750 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 4.6s | 机械臂 J1: -0.05822025-07-08 19:44:25,869 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 780 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 3.6s | 机械臂 J1: -0.05622025-07-08 19:44:26,869 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 810 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 2.6s | 机械臂 J1: -0.04802025-07-08 19:44:27,870 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 840 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 1.6s | 机械臂 J1: -0.05892025-07-08 19:44:28,869 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 4}
+2025-07-08 19:44:28,871 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 870 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 0.6s | 机械臂 J1: -0.06312025-07-08 19:44:29,871 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 900 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: -0.0s | 机械臂 J1: -0.06302025-07-08 19:44:30,483 - ProcessManager - MainProcess - INFO - 已发送停止 episode 指令。
+
+2025-07-08 19:44:30,483 - EpisodeRunner - MainProcess - INFO - 第 1 组录制完成。
+2025-07-08 19:44:30,483 - EpisodeRunner - MainProcess - INFO - 正在为第 1 组数据进行文件保存，请稍候...
+保存中... (已用时: 0.0s)2025-07-08 19:44:30,681 - LeRobotRecordProcess - DataRecorderProcess - INFO - 检测到停止指令，收到 601 帧数据，开始保存。
+2025-07-08 19:44:30,681 - LeRobotRecordProcess - DataRecorderProcess - INFO - 数据集不存在，正在路径 '/home/g/jwj/EmbodiedUR (1)/recorded_data/my-ur5-gello-dataset' 创建。
+保存中... (已用时: 0.2s)2025-07-08 19:44:30,872 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 930 帧并准备放入队列。
+保存中... (已用时: 1.2s)2025-07-08 19:44:31,873 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 960 帧并准备放入队列。
+保存中... (已用时: 2.2s)2025-07-08 19:44:32,874 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 990 帧并准备放入队列。
+保存中... (已用时: 3.2s)2025-07-08 19:44:33,779 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 1, 'arm': 6}
+2025-07-08 19:44:33,874 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1020 帧并准备放入队列。
+保存中... (已用时: 4.2s)2025-07-08 19:44:34,875 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1050 帧并准备放入队列。
+保存中... (已用时: 5.2s)2025-07-08 19:44:35,876 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1080 帧并准备放入队列。
+保存中... (已用时: 6.2s)2025-07-08 19:44:36,876 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1110 帧并准备放入队列。
+保存中... (已用时: 7.2s)2025-07-08 19:44:37,877 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1140 帧并准备放入队列。
+保存中... (已用时: 8.0s)2025-07-08 19:44:38,688 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 2}
+保存中... (已用时: 8.2s)2025-07-08 19:44:38,878 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1170 帧并准备放入队列。
+保存中... (已用时: 9.2s)2025-07-08 19:44:39,879 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1200 帧并准备放入队列。
+保存中... (已用时: 10.2s)2025-07-08 19:44:40,879 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1230 帧并准备放入队列。
+保存中... (已用时: 11.2s)2025-07-08 19:44:41,880 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1260 帧并准备放入队列。
+保存中... (已用时: 12.2s)2025-07-08 19:44:42,881 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1290 帧并准备放入队列。
+Map: 100%|███████████████████████████| 601/601 [00:00<00:00, 3090.52 examples/s]
+Creating parquet from Arrow format: 100%|████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 704.10ba/s]
+保存中... (已用时: 13.0s)2025-07-08 19:44:43,603 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 4}
+保存中... (已用时: 13.2s)2025-07-08 19:44:43,881 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1320 帧并准备放入队列。
+保存中... (已用时: 14.0s)Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 305
+保存中... (已用时: 14.2s)Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 8 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 32 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+2025-07-08 19:44:44,882 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1350 帧并准备放入队列。
+保存中... (已用时: 15.2s)2025-07-08 19:44:45,883 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1380 帧并准备放入队列。
+保存中... (已用时: 16.2s)2025-07-08 19:44:46,884 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1410 帧并准备放入队列。
+保存中... (已用时: 17.2s)2025-07-08 19:44:47,884 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1440 帧并准备放入队列。
+保存中... (已用时: 17.8s)2025-07-08 19:44:48,490 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 1, 'arm': 5}
+保存中... (已用时: 18.2s)2025-07-08 19:44:48,885 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1470 帧并准备放入队列。
+保存中... (已用时: 19.2s)2025-07-08 19:44:49,886 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1500 帧并准备放入队列。
+保存中... (已用时: 20.2s)2025-07-08 19:44:50,886 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1530 帧并准备放入队列。
+保存中... (已用时: 20.8s)2025-07-08 19:44:51,328 - LeRobotRecordProcess - DataRecorderProcess - CRITICAL - 录制进程发生致命错误: One or several timestamps unexpectedly violate the tolerance inside episode range.
+                This might be due to synchronization issues during data collection.
+                
+[{'diff': 0.03281378746032715,
+  'episode_index': 0,
+  'timestamps': [1751975059.3641784, 1751975059.3969922]},
+ {'diff': 0.03390073776245117,
+  'episode_index': 0,
+  'timestamps': [1751975059.3969922, 1751975059.430893]}]
+Traceback (most recent call last):
+  File "/home/g/jwj/EmbodiedUR (1)/lerobot_recorder.py", line 86, in lerobot_record_process_worker
+    dataset.save_episode()
+  File "/home/g/jwj/EmbodiedUR (1)/lerobot/datasets/lerobot_dataset.py", line 889, in save_episode
+    check_timestamps_sync(
+  File "/home/g/jwj/EmbodiedUR (1)/lerobot/datasets/utils.py", line 585, in check_timestamps_sync
+    raise ValueError(
+ValueError: One or several timestamps unexpectedly violate the tolerance inside episode range.
+                This might be due to synchronization issues during data collection.
+                
+[{'diff': 0.03281378746032715,
+  'episode_index': 0,
+  'timestamps': [1751975059.3641784, 1751975059.3969922]},
+ {'diff': 0.03390073776245117,
+  'episode_index': 0,
+  'timestamps': [1751975059.3969922, 1751975059.430893]}]
+2025-07-08 19:44:51,330 - LeRobotRecordProcess - DataRecorderProcess - INFO - 进程已结束。
+2025-07-08 19:44:51,526 - MainApp - MainProcess - WARNING - 
+程序中断或发生严重错误: 录制进程在保存时报告错误: 录制进程发生致命错误: One or several timestamps unexpectedly violate the tolerance inside episode range.
+                This might be due to synchronization issues during data collection.
+                
+[{'diff': 0.03281378746032715,
+  'episode_index': 0,
+  'timestamps': [1751975059.3641784, 1751975059.3969922]},
+ {'diff': 0.03390073776245117,
+  'episode_index': 0,
+  'timestamps': [1751975059.3969922, 1751975059.430893]}]
+2025-07-08 19:44:51,526 - MainApp - MainProcess - INFO - 正在关闭所有设备和进程...
+2025-07-08 19:44:51,526 - ProcessManager - MainProcess - INFO - 已发送停止 episode 指令。
+2025-07-08 19:44:51,527 - ProcessManager - MainProcess - INFO - 正在停止所有进程...
+2025-07-08 19:44:51,527 - ProcessManager - MainProcess - INFO - 等待进程 'ArmProcess' 结束...
+2025-07-08 19:44:51,528 - DataRouterProcess - DataRouterProcess - INFO - 进程已结束。
+2025-07-08 19:44:51,531 - SyncProcess - SyncProcess - INFO - 进程已结束。
+2025-07-08 19:44:51,531 - ArmController - ArmProcess - INFO - 断开机械臂和夹爪连接...
+2025-07-08 19:44:51,531 - ArmController - ArmProcess - INFO - 正在停止机器人伺服和脚本...
+2025-07-08 19:44:51,554 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 正在断开摄像头 'head_realsenseD435I' 的连接
+2025-07-08 19:44:51,877 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 进程已结束。
+2025-07-08 19:44:53,596 - ArmController - ArmProcess - INFO - 连接已安全断开。
+2025-07-08 19:44:53,597 - ArmProcess - ArmProcess - INFO - 进程已结束。
+2025-07-08 19:44:53,607 - ProcessManager - MainProcess - INFO - 等待进程 'CameraHeadRealsensed435IProcess' 结束...
+2025-07-08 19:44:56,610 - ProcessManager - MainProcess - WARNING - 进程 'CameraHeadRealsensed435IProcess' 未在3秒内响应，强制终止。
+2025-07-08 19:44:56,624 - ProcessManager - MainProcess - INFO - 所有进程已停止。
+2025-07-08 19:44:56,624 - GelloController - MainProcess - INFO - Gello控制器断开连接。
+2025-07-08 19:44:56,626 - MainApp - MainProcess - INFO - 应用程序已干净地退出。
+^CProcess DataRouterProcess:
+Exception ignored in atexit callback: <function _exit_function at 0x7f0b62c1e020>
+Traceback (most recent call last):
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/util.py", line 360, in _exit_function
+    p.join()
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/process.py", line 149, in join
+    res = self._popen.wait(timeout)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/popen_fork.py", line 43, in wait
+    return self.poll(os.WNOHANG if timeout == 0.0 else 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/popen_fork.py", line 27, in poll
+    pid, sts = os.waitpid(self.pid, flag)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt: 
+Traceback (most recent call last):
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/process.py", line 317, in _bootstrap
+    util._exit_function()
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/util.py", line 363, in _exit_function
+    _run_finalizers()
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/util.py", line 303, in _run_finalizers
+    finalizer()
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/util.py", line 227, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/multiprocessing/queues.py", line 199, in _finalize_join
+    thread.join()
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/threading.py", line 1119, in join
+    self._wait_for_tstate_lock()
+  File "/home/g/anaconda3/envs/recoder/lib/python3.11/threading.py", line 1139, in _wait_for_tstate_lock
+    if lock.acquire(block, timeout):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+

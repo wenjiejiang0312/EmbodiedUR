@@ -1,16 +1,15 @@
-# main_app.py
-
-#!/usr/bin/env python3
-# coding=utf-8
-
+# main_app.py (最终完整版 - 离线保存模式)
 import sys
 import time
 import logging
 import argparse
+import shutil
 from pathlib import Path
 
 from process_manager import ProcessManager
 from gello_control import GelloController
+# 注意：主进程不再需要直接导入 LeRobotDataset
+from utils import build_lerobot_features
 
 try:
     import cv2
@@ -26,6 +25,9 @@ except ImportError:
 
 GELLO_PORT = "/dev/ttyUSB0"
 PROCESS_MANAGER_CONFIG = "process_manager_config.json"
+DEFAULT_DATASET_NAME = "my-ur5-gello-dataset"
+ACTION_DIM = 7
+STATE_DIM = 7
 
 logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
@@ -40,8 +42,18 @@ def get_user_input(prompt: str, type_converter=int) -> any:
         except ValueError:
             print(f"输入无效，请输入一个有效的{type_converter.__name__}。")
 
-def run_episode(manager: ProcessManager, episode_index: int, total_episodes: int, duration: int, gello_controller: GelloController):
+def run_episode(manager: ProcessManager, gello_controller: GelloController, episode_index: int, total_episodes: int, duration: int):
     logger = logging.getLogger("EpisodeRunner")
+    
+    if manager.shared_state.get('saving_in_progress'):
+        logger.warning("检测到上一次保存仍在进行中，等待其完成...")
+        while manager.shared_state.get('saving_in_progress'):
+            time.sleep(0.5)
+            if manager.shared_state.get('recorder_error'):
+                raise RuntimeError(f"录制进程在等待时报告错误: {manager.shared_state['recorder_error']}")
+
+    if manager.shared_state.get('recorder_error'):
+        raise RuntimeError(f"录制进程报告了一个持续存在的错误: {manager.shared_state['recorder_error']}")
 
     if not manager.check_processes_health():
         raise RuntimeError("核心数据采集进程已终止。")
@@ -50,22 +62,18 @@ def run_episode(manager: ProcessManager, episode_index: int, total_episodes: int
     logger.info(f"准备开始第 {episode_index + 1} 组录制 (共 {total_episodes} 组)。")
     logger.info(f"本组录制时长: {duration} 秒。")
 
-    save_directory = Path("recorded_data") / f"episode_{episode_index:03d}"
-    save_directory.mkdir(parents=True, exist_ok=True)
-    logger.info(f"数据将保存到: '{save_directory}'")
+    print("\n实时预览已启动。请操纵Gello将机器人移动到起始位置。")
+    print("将焦点置于任意摄像头窗口上，然后按 's' 键开始录制，按 'q' 键退出整个程序。")
+    while True:
+        obs = manager.get_synchronized_data(timeout=0.1)
+        if not obs: continue
+        
+        action = gello_controller.get_action(obs['arm_data'])
+        if action is not None:
+            manager.send_action(action)
+            manager.shared_state['last_action'] = action.tolist()
 
-    if cv2:
-        print("\n实时预览已启动。请操纵Gello将机器人移动到起始位置。")
-        print("将焦点置于任意摄像头窗口上，然后按 's' 键开始录制，按 'q' 键退出整个程序。")
-        while True:
-            obs = manager.get_synchronized_data(timeout=0.1)
-            if not obs: continue
-            
-            action = gello_controller.get_action(obs['arm_data'])
-            if action is not None:
-                manager.send_action(action)
-                manager.shared_state['last_action'] = action.tolist()
-
+        if cv2:
             for camera_name, image in obs['images'].items():
                 preview_text = "PREVIEW | Press 's' to start REC"
                 cv2.putText(image, preview_text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
@@ -77,8 +85,10 @@ def run_episode(manager: ProcessManager, episode_index: int, total_episodes: int
                 break
             if key == ord('q'):
                 raise KeyboardInterrupt("用户在预览时按下了 'q'。")
-    else:
-        input("无头模式：按 Enter 键开始录制...")
+        else:
+            if input("无头模式：按 Enter 键开始录制，或输入 'q' 退出...") == 'q':
+                 raise KeyboardInterrupt("用户在无头模式下选择退出。")
+            break
 
     for i in range(3, 0, -1):
         sys.stdout.write(f"\r倒计时开始... {i} ")
@@ -86,8 +96,7 @@ def run_episode(manager: ProcessManager, episode_index: int, total_episodes: int
         time.sleep(1)
     sys.stdout.write("\r录制开始！" + " " * 20 + "\n")
     
-    manager.start_save(str(save_directory))
-    
+    manager.start_episode()
     start_time = time.time()
     
     while time.time() - start_time < duration:
@@ -120,31 +129,79 @@ def run_episode(manager: ProcessManager, episode_index: int, total_episodes: int
                 cv2.imshow(camera_name, image)
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 raise KeyboardInterrupt
-    
-    manager.stop_save()
+
+    manager.stop_episode()
     sys.stdout.write('\n')
     logger.info(f"第 {episode_index + 1} 组录制完成。")
+    
+    logger.info(f"正在为第 {episode_index + 1} 组数据进行文件保存，请稍候...")
+    wait_start_time = time.time()
+    while manager.shared_state.get('saving_in_progress', True):
+        elapsed = time.time() - wait_start_time
+        sys.stdout.write(f"\r保存中... (已用时: {elapsed:.1f}s)")
+        sys.stdout.flush()
+        time.sleep(0.2)
+        
+        if manager.shared_state.get('recorder_error'):
+            raise RuntimeError(f"录制进程在保存时报告错误: {manager.shared_state['recorder_error']}")
+        
+        if elapsed > 300: # 5分钟超时
+            raise RuntimeError("保存数据超时！录制进程可能已卡住。")
 
+    sys.stdout.write('\n')
+    logger.info(f"第 {episode_index + 1} 组数据保存完成。")
 
 def main():
     logger = logging.getLogger("MainApp")
 
-    parser = argparse.ArgumentParser(description="Gello遥操作数据采集主程序")
+    parser = argparse.ArgumentParser(description="Gello遥操作数据采集主程序 (本地存储版)")
     parser.add_argument("-n", "--num-episodes", type=int, help="要录制的数据集总组数 (episodes)")
     parser.add_argument("-t", "--duration", type=int, help="每一组录制的固定时长（秒）")
+    parser.add_argument("--name", type=str, default=DEFAULT_DATASET_NAME, help="本地数据集的名称 (将作为目录名)")
+    parser.add_argument("--root", type=str, default="recorded_data", help="存储所有数据集的根目录")
     args = parser.parse_args()
 
     num_episodes = args.num_episodes if args.num_episodes is not None else get_user_input("请输入要录制的数据集总组数: ", int)
     duration_per_episode = args.duration if args.duration is not None else get_user_input("请输入每一组录制的固定时长（秒）: ", int)
 
+    dataset_full_path = Path(args.root).resolve() / args.name
+    
     logger.info(f"计划任务: 录制 {num_episodes} 组数据，每组 {duration_per_episode} 秒。")
+    logger.info(f"数据将保存在: '{dataset_full_path}'")
 
     manager: ProcessManager | None = None
     gello_controller: GelloController | None = None
+    
     try:
         logger.info("正在初始化 ProcessManager...")
         manager = ProcessManager(main_config_path=PROCESS_MANAGER_CONFIG, mode="record")
 
+        manager.shared_state['saving_in_progress'] = False
+        manager.shared_state['recorder_error'] = None
+        
+        logger.info("准备数据集配置...")
+        camera_names = [cam['name'] for cam in manager.camera_configs]
+        features = build_lerobot_features(
+            camera_names=camera_names,
+            action_dim=ACTION_DIM,
+            state_dim=STATE_DIM,
+            use_videos=True
+        )
+
+        # 仅在第一次启动时清理旧目录
+        if num_episodes > 0:
+            if dataset_full_path.exists():
+                logger.warning(f"数据集目录 '{dataset_full_path}' 已存在，将删除以开始新的录制。")
+                shutil.rmtree(dataset_full_path)
+        
+        # 将所有创建数据集所需的信息放入共享状态
+        manager.shared_state['dataset_path'] = str(dataset_full_path)
+        manager.shared_state['dataset_features'] = features
+        manager.shared_state['dataset_fps'] = manager.video_fps
+        manager.shared_state['dataset_robot_type'] = "UR5+Robotiq+Gello"
+        
+        logger.info(f"数据集配置已传递给录制进程。")
+        
         logger.info("正在启动所有后台进程...")
         if not manager.start_processes():
             raise RuntimeError("启动后台进程失败，程序退出。")
@@ -158,7 +215,7 @@ def main():
         for _ in range(10):
             initial_obs = manager.get_synchronized_data(timeout=0.5)
             if initial_obs: break
-            logger.info("等待初始数据包...")
+            time.sleep(0.2)
         
         if not initial_obs:
             raise RuntimeError("在超时时间内未能从后台进程获取到初始机器人状态。")
@@ -173,9 +230,9 @@ def main():
             raise RuntimeError("无法连接到Gello设备。")
         
         logger.info("健康检查通过，准备开始数据采集流程...")
-
+        
         for i in range(num_episodes):
-            run_episode(manager, i, num_episodes, duration_per_episode, gello_controller)
+            run_episode(manager, gello_controller, i, num_episodes, duration_per_episode)
         
         logger.info("=" * 60)
         logger.info("所有录制任务已全部完成！")
@@ -187,16 +244,13 @@ def main():
     finally:
         logger.info("正在关闭所有设备和进程...")
         if manager:
-            manager.stop_save()
-            if 'last_action' in manager.shared_state:
-                manager.shared_state['last_action'] = None
+            manager.stop_episode()
             manager.stop_processes()
         if gello_controller:
             gello_controller.disconnect()
         if cv2:
             cv2.destroyAllWindows()
         logger.info("应用程序已干净地退出。")
-
 
 if __name__ == '__main__':
     main()

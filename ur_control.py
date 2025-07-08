@@ -6,15 +6,9 @@ import logging
 import numpy as np
 import json
 from typing import Dict, Any, Optional
-
-try:
-    from rtde_receive import RTDEReceiveInterface
-    from rtde_control import RTDEControlInterface
-    # 假设 robotiq_gripper.py 与此文件在同一项目路径下或已安装
-    from robotiq_gripper import RobotiqGripper
-except ImportError as e:
-    logging.getLogger().critical(f"依赖库导入失败: {e}。请确保 rtde_receive, rtde_control, 和你提供的 robotiq_gripper.py 都在Python路径中。")
-    sys.exit(1)
+from rtde_receive import RTDEReceiveInterface
+from rtde_control import RTDEControlInterface
+from robotiq_gripper import RobotiqGripper
 
 class ArmController:
     """
@@ -108,10 +102,6 @@ class ArmController:
                 self.rtde_control.servoStop()
                 self.rtde_control.stopScript()
             
-            # ### MODIFICATION 1 ###
-            # RobotiqGripper 类没有 .stop() 方法，直接移除该调用。
-            # if self.gripper: self.gripper.stop() # <-- 此行被删除
-
             if self.rtde_receive: self.rtde_receive.disconnect()
             if self.rtde_control: self.rtde_control.disconnect()
             if self.gripper: self.gripper.disconnect()
@@ -172,10 +162,7 @@ class ArmController:
 
             # --- 执行夹爪动作 ---
             gripper_pos_target = int((gripper_angle_target / self.MAX_GRIPPER_ANGLE_RAD) * 255)
-            gripper_pos_target = np.clip(gripper_pos_target, 0, 255)
-            
-            # ### MODIFICATION 2 ###
-            # 将关键字参数 'pos=' 移除，因为 move 方法的第一个参数是位置参数。
+            gripper_pos_target = np.clip(gripper_pos_target, 0, 255) 
             self.gripper.move(gripper_pos_target, speed=255, force=100)
             
             return True
