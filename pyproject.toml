@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodied-ur-control"
+version = "0.1.0"
+authors = [
+  { name="Jwj", email="19895525510@163.com" },
+]
+description = "A control and data collection package for UR5 robot with Gello."
+readme = "README.md" 
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]  
+exclude = ["tests*"]

@@ -1,0 +1,212 @@
+(recoder) g@g-TG558V3:~/jwj/EmbodiedUR-lerobot-test$ python main_app.py 
+请输入要录制的数据集总组数: 2
+请输入每一组录制的固定时长（秒）: 10
+2025-07-10 17:56:57,444 - MainApp - MainProcess - INFO - 计划任务: 录制 2 组数据，每组 10 秒。
+2025-07-10 17:56:57,444 - MainApp - MainProcess - INFO - 数据将保存在: '/home/g/jwj/EmbodiedUR-lerobot-test/recorded_data/my-ur5-gello-dataset'
+2025-07-10 17:56:57,444 - MainApp - MainProcess - INFO - 正在初始化 ProcessManager...
+2025-07-10 17:56:57,445 - ProcessManager - MainProcess - INFO - 主配置加载成功: 机器人配置='ur_gripper_config.json', 摄像头配置='camera_config.json'
+2025-07-10 17:56:57,464 - MainApp - MainProcess - INFO - 准备数据集配置...
+2025-07-10 17:56:57,465 - MainApp - MainProcess - INFO - 数据集配置已传递给录制进程。
+2025-07-10 17:56:57,465 - MainApp - MainProcess - INFO - 正在启动所有后台进程...
+2025-07-10 17:56:57,465 - ProcessManager - MainProcess - INFO - 正在启动所有进程 (模式: record)...
+2025-07-10 17:56:57,478 - ArmProcess - ArmProcess - INFO - 进程已启动。
+2025-07-10 17:56:57,479 - ArmController - ArmProcess - INFO - 初始化UR5机械臂和Robotiq夹爪控制器，从配置文件 'ur_gripper_config.json' 读取配置。
+2025-07-10 17:56:57,479 - ArmController - ArmProcess - INFO - 成功加载UR5和夹爪配置: UR5 IP=192.168.1.198, Gripper IP=192.168.1.198, Port=63352
+2025-07-10 17:56:57,479 - ArmController - ArmProcess - INFO - 正在连接UR5机械臂 (192.168.1.198)...
+2025-07-10 17:56:57,481 - SyncProcess - SyncProcess - INFO - 进程已启动。
+2025-07-10 17:56:57,485 - DataRouterProcess - DataRouterProcess - INFO - 进程已启动。
+2025-07-10 17:56:57,486 - LeRobotRecordProcess - DataRecorderProcess - INFO - 进程已启动，等待指令。
+2025-07-10 17:56:57,486 - LeRobotRecordProcess - DataRecorderProcess - INFO - 等待主进程提供数据集配置...
+2025-07-10 17:56:57,487 - LeRobotRecordProcess - DataRecorderProcess - INFO - 收到数据集配置。
+2025-07-10 17:56:57,487 - LeRobotRecordProcess - DataRecorderProcess - INFO - 使用时间戳容差: 0.005 秒
+2025-07-10 17:56:57,487 - LeRobotRecordProcess - DataRecorderProcess - INFO - 数据集不存在，正在路径 '/home/g/jwj/EmbodiedUR-lerobot-test/recorded_data/my-ur5-gello-dataset' 创建。
+2025-07-10 17:56:57,488 - ProcessManager - MainProcess - INFO - 所有进程 (4个) 已启动。
+2025-07-10 17:56:57,488 - MainApp - MainProcess - INFO - 所有进程已成功启动。等待硬件初始化 (5秒)...
+2025-07-10 17:56:57,492 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 进程已启动。
+2025-07-10 17:56:57,493 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 已配置为 RealSense 摄像头, 序列号: 334622072959
+2025-07-10 17:56:57,493 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 初始化摄像头: Name=head_realsenseD435I, Type=realsense, ID=334622072959, Res=640x480, FPS=30
+2025-07-10 17:56:57,493 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 正在连接 RealSense 摄像头, 序列号: 334622072959...
+2025-07-10 17:56:57,622 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - RealSense 摄像头 (334622072959) 连接成功。
+2025-07-10 17:56:57,622 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 请求分辨率/FPS: 640x480@30FPS
+2025-07-10 17:56:57,622 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 实际分辨率/FPS: 640x480@30FPS
+2025-07-10 17:56:58,221 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 摄像头已连接，开始数据采集。
+2025-07-10 17:56:59,054 - ArmController - ArmProcess - INFO - UR5 RTDE连接成功。
+2025-07-10 17:56:59,054 - ArmController - ArmProcess - INFO - 正在连接Robotiq夹爪 (192.168.1.198:63352)...
+2025-07-10 17:56:59,054 - ArmController - ArmProcess - INFO - 正在激活夹爪 (auto_calibrate=False)...
+2025-07-10 17:56:59,222 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 30 帧并准备放入队列。
+2025-07-10 17:57:00,223 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 60 帧并准备放入队列。
+2025-07-10 17:57:00,555 - ArmController - ArmProcess - INFO - 夹爪已成功激活。
+2025-07-10 17:57:00,555 - ArmProcess - ArmProcess - INFO - 机械臂已连接，进入主循环。
+2025-07-10 17:57:01,224 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 90 帧并准备放入队列。
+2025-07-10 17:57:02,224 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 120 帧并准备放入队列。
+2025-07-10 17:57:02,489 - MainApp - MainProcess - INFO - 获取机器人初始关节状态...
+2025-07-10 17:57:02,493 - MainApp - MainProcess - INFO - 正在初始化 GelloController...
+2025-07-10 17:57:02,493 - GelloController - MainProcess - INFO - 初始化Gello控制器，端口: /dev/ttyUSB0
+2025-07-10 17:57:02,493 - GelloController - MainProcess - INFO - 正在连接到Gello设备...
+attempting to connect to port: /dev/ttyUSB0
+2025-07-10 17:57:02,649 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 4}
+2025-07-10 17:57:02,823 - GelloController - MainProcess - INFO - Gello设备连接并初始化成功。
+2025-07-10 17:57:02,823 - MainApp - MainProcess - INFO - 健康检查通过，准备开始数据采集流程...
+2025-07-10 17:57:02,824 - EpisodeRunner - MainProcess - INFO - ============================================================
+2025-07-10 17:57:02,824 - EpisodeRunner - MainProcess - INFO - 准备开始第 1 组录制 (共 2 组)。
+2025-07-10 17:57:02,824 - EpisodeRunner - MainProcess - INFO - 本组录制时长: 10 秒。
+
+实时预览已启动。请操纵Gello将机器人移动到起始位置。
+将焦点置于任意摄像头窗口上，然后按 's' 键开始录制，按 'q' 键退出整个程序。
+2025-07-10 17:57:03,225 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 150 帧并准备放入队列。
+2025-07-10 17:57:04,226 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 180 帧并准备放入队列。
+
+检测到 's' 键，准备开始录制...
+倒计时开始... 3 2025-07-10 17:57:05,227 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 210 帧并准备放入队列。
+倒计时开始... 2 2025-07-10 17:57:06,227 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 240 帧并准备放入队列。
+倒计时开始... 1 2025-07-10 17:57:07,228 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 270 帧并准备放入队列。
+2025-07-10 17:57:07,578 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 3}
+录制开始！                    
+2025-07-10 17:57:08,207 - ProcessManager - MainProcess - INFO - 已发送开始 episode 指令。
+录制中 [组 1/2] | 剩余时间: 10.0s | 机械臂 J1: -0.01992025-07-10 17:57:08,229 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 300 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 10.0s | 机械臂 J1: -0.01992025-07-10 17:57:08,252 - LeRobotRecordProcess - DataRecorderProcess - INFO - 检测到开始指令，清空缓冲区并开始缓存数据帧。
+录制中 [组 1/2] | 剩余时间: 9.0s | 机械臂 J1: -0.01992025-07-10 17:57:09,229 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 330 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 8.0s | 机械臂 J1: -0.01992025-07-10 17:57:10,230 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 360 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 7.0s | 机械臂 J1: -0.01992025-07-10 17:57:11,231 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 390 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 6.0s | 机械臂 J1: -0.02002025-07-10 17:57:12,232 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 420 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 5.7s | 机械臂 J1: -0.01992025-07-10 17:57:12,522 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 2}
+录制中 [组 1/2] | 剩余时间: 5.0s | 机械臂 J1: -0.02002025-07-10 17:57:13,232 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 450 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 4.0s | 机械臂 J1: -0.01992025-07-10 17:57:14,233 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 480 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 3.0s | 机械臂 J1: -0.01992025-07-10 17:57:15,234 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 510 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 2.0s | 机械臂 J1: -0.02002025-07-10 17:57:16,235 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 540 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 1.0s | 机械臂 J1: -0.01992025-07-10 17:57:17,235 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 570 帧并准备放入队列。
+录制中 [组 1/2] | 剩余时间: 0.8s | 机械臂 J1: -0.01992025-07-10 17:57:17,444 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 1}
+录制中 [组 1/2] | 剩余时间: -0.0s | 机械臂 J1: -0.01992025-07-10 17:57:18,220 - ProcessManager - MainProcess - INFO - 已发送停止 episode 指令。
+
+2025-07-10 17:57:18,220 - EpisodeRunner - MainProcess - INFO - 第 1 组录制完成。
+2025-07-10 17:57:18,220 - EpisodeRunner - MainProcess - INFO - 正在为第 1 组数据进行文件保存，请稍候...
+保存中... (已用时: 0.0s)2025-07-10 17:57:18,222 - LeRobotRecordProcess - DataRecorderProcess - INFO - 检测到停止指令，收到 300 帧数据，开始保存。
+2025-07-10 17:57:18,236 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 600 帧并准备放入队列。
+保存中... (已用时: 1.0s)2025-07-10 17:57:19,237 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 630 帧并准备放入队列。
+保存中... (已用时: 2.0s)2025-07-10 17:57:20,237 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 660 帧并准备放入队列。
+保存中... (已用时: 3.0s)2025-07-10 17:57:21,238 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 690 帧并准备放入队列。
+保存中... (已用时: 4.0s)2025-07-10 17:57:22,239 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 720 帧并准备放入队列。
+2025-07-10 17:57:22,368 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 5}
+保存中... (已用时: 5.0s)2025-07-10 17:57:23,240 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 750 帧并准备放入队列。
+Map: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 300/300 [00:00<00:00, 3015.22 examples/s]
+Creating parquet from Arrow format: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 1266.01ba/s]
+保存中... (已用时: 6.0s)2025-07-10 17:57:24,240 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 780 帧并准备放入队列。
+保存中... (已用时: 7.0s)2025-07-10 17:57:25,241 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 810 帧并准备放入队列。
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 305
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 8 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 32 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+保存中... (已用时: 8.0s)2025-07-10 17:57:26,242 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 840 帧并准备放入队列。
+保存中... (已用时: 9.0s)2025-07-10 17:57:27,242 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 870 帧并准备放入队列。
+2025-07-10 17:57:27,286 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 1}
+保存中... (已用时: 9.8s)2025-07-10 17:57:28,243 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 900 帧并准备放入队列。
+保存中... (已用时: 10.4s)2025-07-10 17:57:28,648 - LeRobotRecordProcess - DataRecorderProcess - INFO - Episode 0 已成功保存。
+
+2025-07-10 17:57:28,845 - EpisodeRunner - MainProcess - INFO - 第 1 组数据保存完成。
+2025-07-10 17:57:28,846 - EpisodeRunner - MainProcess - INFO - ============================================================
+2025-07-10 17:57:28,846 - EpisodeRunner - MainProcess - INFO - 准备开始第 2 组录制 (共 2 组)。
+2025-07-10 17:57:28,847 - EpisodeRunner - MainProcess - INFO - 本组录制时长: 10 秒。
+
+实时预览已启动。请操纵Gello将机器人移动到起始位置。
+将焦点置于任意摄像头窗口上，然后按 's' 键开始录制，按 'q' 键退出整个程序。
+2025-07-10 17:57:29,244 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 930 帧并准备放入队列。
+2025-07-10 17:57:30,245 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 960 帧并准备放入队列。
+
+检测到 's' 键，准备开始录制...
+倒计时开始... 3 2025-07-10 17:57:31,245 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 990 帧并准备放入队列。
+倒计时开始... 2 2025-07-10 17:57:32,191 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 2}
+2025-07-10 17:57:32,246 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1020 帧并准备放入队列。
+倒计时开始... 1 2025-07-10 17:57:33,247 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1050 帧并准备放入队列。
+录制开始！                    
+2025-07-10 17:57:34,189 - ProcessManager - MainProcess - INFO - 已发送开始 episode 指令。
+录制中 [组 2/2] | 剩余时间: 10.0s | 机械臂 J1: -0.02002025-07-10 17:57:34,247 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1080 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 9.9s | 机械臂 J1: -0.01992025-07-10 17:57:34,260 - LeRobotRecordProcess - DataRecorderProcess - INFO - 检测到开始指令，清空缓冲区并开始缓存数据帧。
+录制中 [组 2/2] | 剩余时间: 9.0s | 机械臂 J1: -0.01992025-07-10 17:57:35,248 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1110 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 8.0s | 机械臂 J1: -0.01992025-07-10 17:57:36,249 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1140 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 7.1s | 机械臂 J1: -0.01992025-07-10 17:57:37,097 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 2}
+录制中 [组 2/2] | 剩余时间: 7.0s | 机械臂 J1: -0.01992025-07-10 17:57:37,250 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1170 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 6.0s | 机械臂 J1: -0.02002025-07-10 17:57:38,250 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1200 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 5.0s | 机械臂 J1: -0.02002025-07-10 17:57:39,251 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1230 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 4.0s | 机械臂 J1: -0.02002025-07-10 17:57:40,252 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1260 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 3.0s | 机械臂 J1: -0.01992025-07-10 17:57:41,253 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1290 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 2.2s | 机械臂 J1: -0.02002025-07-10 17:57:42,003 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 2}
+录制中 [组 2/2] | 剩余时间: 2.0s | 机械臂 J1: -0.02002025-07-10 17:57:42,253 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1320 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: 1.0s | 机械臂 J1: -0.02002025-07-10 17:57:43,254 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1350 帧并准备放入队列。
+录制中 [组 2/2] | 剩余时间: -0.0s | 机械臂 J1: -0.02002025-07-10 17:57:44,201 - LeRobotRecordProcess - DataRecorderProcess - INFO - 检测到停止指令，收到 301 帧数据，开始保存。
+2025-07-10 17:57:44,201 - ProcessManager - MainProcess - INFO - 已发送停止 episode 指令。
+
+2025-07-10 17:57:44,201 - EpisodeRunner - MainProcess - INFO - 第 2 组录制完成。
+2025-07-10 17:57:44,201 - EpisodeRunner - MainProcess - INFO - 正在为第 2 组数据进行文件保存，请稍候...
+保存中... (已用时: 0.0s)2025-07-10 17:57:44,255 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1380 帧并准备放入队列。
+保存中... (已用时: 1.0s)2025-07-10 17:57:45,255 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1410 帧并准备放入队列。
+保存中... (已用时: 2.0s)2025-07-10 17:57:46,256 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1440 帧并准备放入队列。
+保存中... (已用时: 2.6s)2025-07-10 17:57:46,909 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 3}
+保存中... (已用时: 3.0s)2025-07-10 17:57:47,257 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1470 帧并准备放入队列。
+保存中... (已用时: 4.0s)2025-07-10 17:57:48,258 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1500 帧并准备放入队列。
+保存中... (已用时: 5.0s)2025-07-10 17:57:49,258 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1530 帧并准备放入队列。
+Map: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 301/301 [00:00<00:00, 3133.22 examples/s]
+Creating parquet from Arrow format: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 1446.31ba/s]
+保存中... (已用时: 6.0s)2025-07-10 17:57:50,259 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1560 帧并准备放入队列。
+保存中... (已用时: 6.8s)Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v3.0.0
+Svt[info]: SVT [build]  :	GCC 14.2.1 20250110 (Red Hat 14.2.1-7)	 64 bit
+Svt[info]: LIB Build date: Jul  3 2025 03:14:07
+Svt[info]: -------------------------------------------
+保存中... (已用时: 7.0s)Svt[info]: Level of Parallelism: 6
+Svt[info]: Number of PPCS 305
+Svt[info]: [asm level on system : up to avx512icl]
+Svt[info]: [asm level selected : up to avx512icl]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 640 / 480 / 30 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 8 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 2 / 32 / key frame
+Svt[info]: SVT [config]: BRC mode / rate factor 					: CRF / 30 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: SVT [config]: sharpness / luminance-based QP bias 			: 0 / 0
+Svt[info]: Svt[info]: -------------------------------------------
+2025-07-10 17:57:51,260 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1590 帧并准备放入队列。
+保存中... (已用时: 7.6s)2025-07-10 17:57:51,821 - SyncProcess - SyncProcess - INFO - SyncProcess 缓冲区状态 (长度): {'head_realsenseD435I': 0, 'arm': 5}
+保存中... (已用时: 8.0s)2025-07-10 17:57:52,261 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1620 帧并准备放入队列。
+保存中... (已用时: 9.0s)2025-07-10 17:57:53,261 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1650 帧并准备放入队列。
+保存中... (已用时: 10.0s)2025-07-10 17:57:54,262 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 成功捕获第 1680 帧并准备放入队列。
+保存中... (已用时: 10.2s)2025-07-10 17:57:54,477 - LeRobotRecordProcess - DataRecorderProcess - INFO - Episode 1 已成功保存。
+
+2025-07-10 17:57:54,624 - EpisodeRunner - MainProcess - INFO - 第 2 组数据保存完成。
+2025-07-10 17:57:54,625 - MainApp - MainProcess - INFO - ============================================================
+2025-07-10 17:57:54,625 - MainApp - MainProcess - INFO - 所有录制任务已全部完成！
+2025-07-10 17:57:54,625 - MainApp - MainProcess - INFO - 正在关闭所有设备和进程...
+2025-07-10 17:57:54,626 - ProcessManager - MainProcess - INFO - 已发送停止 episode 指令。
+2025-07-10 17:57:54,626 - ProcessManager - MainProcess - INFO - 正在停止所有进程...
+2025-07-10 17:57:54,626 - ProcessManager - MainProcess - INFO - 等待进程 'ArmProcess' 结束...
+2025-07-10 17:57:54,629 - Camera[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 正在断开摄像头 'head_realsenseD435I' 的连接
+2025-07-10 17:57:54,630 - ArmController - ArmProcess - INFO - 断开机械臂和夹爪连接...
+2025-07-10 17:57:54,631 - ArmController - ArmProcess - INFO - 正在停止机器人伺服和脚本...
+2025-07-10 17:57:54,631 - SyncProcess - SyncProcess - INFO - 进程已结束。
+2025-07-10 17:57:54,679 - LeRobotRecordProcess - DataRecorderProcess - INFO - 进程已结束。
+2025-07-10 17:57:54,703 - DataRouterProcess - DataRouterProcess - INFO - 进程已结束。
+2025-07-10 17:57:55,135 - CameraProcess[head_realsenseD435I] - CameraHeadRealsensed435IProcess - INFO - 进程已结束。
+2025-07-10 17:57:56,694 - ArmController - ArmProcess - INFO - 连接已安全断开。
+2025-07-10 17:57:56,694 - ArmProcess - ArmProcess - INFO - 进程已结束。
+2025-07-10 17:57:56,710 - ProcessManager - MainProcess - INFO - 等待进程 'CameraHeadRealsensed435IProcess' 结束...
+2025-07-10 17:57:59,714 - ProcessManager - MainProcess - WARNING - 进程 'CameraHeadRealsensed435IProcess' 未在3秒内响应，强制终止。
+2025-07-10 17:57:59,729 - ProcessManager - MainProcess - INFO - 所有进程已停止。
+2025-07-10 17:57:59,729 - GelloController - MainProcess - INFO - Gello控制器断开连接。
+2025-07-10 17:57:59,732 - MainApp - MainProcess - INFO - 应用程序已干净地退出。
+

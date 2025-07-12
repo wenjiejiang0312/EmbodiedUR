@@ -1,0 +1,10 @@
+[
+    {
+        "name": "head_realsenseD435I",
+        "type": "realsense",
+        "camera_id": "334622072959",
+        "width": 640,
+        "height": 480,
+        "fps": 30
+    }
+]
