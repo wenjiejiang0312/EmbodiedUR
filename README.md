@@ -12,7 +12,7 @@
 ## ✨ 核心特性
 
 - **动态多进程架构**：`ProcessManager` 能够根据配置文件动态启动和管理所有硬件与数据处理进程，包括任意数量的相机进程，确保系统的高内聚和低耦合。
-- **高频同步采集**：内置基于时间戳的同步服务 (`_sync_process_worker`)，能够精确对齐来自不同硬件源（相机、机械臂）的数据流，保证数据帧的一致性。
+- **高频同步采集**：内置基于时间戳的同步服务，能够精确对齐来自不同硬件源（相机、机械臂）的数据流，保证数据帧的一致性。
 - **Gello 遥操作**：深度集成 Gello 遥操作设备，提供直观、低延迟的“所见即所得”示教体验。
 - **LeRobot 格式原生支持**：`lerobot_recorder.py` 进程采用“先缓存后写入”的策略，将采集的数据流高效地写入 `zarr` 文件，生成符合 LeRobot 标准的本地数据集，无需二次转换。
 - **双模式运行**：
@@ -58,8 +58,7 @@
 2.  **创建并激活虚拟环境** (推荐)
     ```bash
     python -m venv venv
-    source venv/bin/activate  # on Linux/macOS
-    # venv\Scripts\activate  # on Windows
+    source venv/bin/activate
     ```
 
 3.  **安装依赖**
@@ -104,7 +103,7 @@
       {
           "name": "head_realsenseD435I",
           "type": "realsense",
-          "camera_id": "334622072959",  // <-- 请替换为您通过 check_realsense.py 获取的序列号
+          "camera_id": "334622072959",
           "width": 640,
           "height": 480,
           "fps": 30
@@ -134,7 +133,6 @@
     "camera_config_file": "camera_config.json",
     "arm_name": "UR5_Gripper",
     "debug_mode": false
-    // 注意: 如果您的 main_app.py 和 process_manager.py 使用了 video_fps，您可能需要在此添加 "video_fps": 30
 }
 ```
 
@@ -170,7 +168,7 @@
     ```bash
     python simple_teleop.py --gello-port /dev/ttyUSB0
     ```
-    - `--gello-port`: Gello 设备连接的串口。在 Linux 上通常是 `/dev/ttyUSB0` 或 `/dev/ttyACM0`，在 Windows 上是 `COM3` 等。
+    - `--gello-port`: Gello 设备连接的串口。在 Linux 上通常是 `/dev/ttyUSB0` 或 `/dev/ttyACM0`
     - `--config`: 可以指定机器人配置文件的路径，默认为 `ur_gripper_config.json`。
 
 2.  **操作流程**：
