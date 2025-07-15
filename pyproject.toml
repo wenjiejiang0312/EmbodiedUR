@@ -10,7 +10,7 @@ authors = [
 ]
 description = "A control and data collection package for UR5 robot with Gello."
 readme = "README.md" 
-requires-python = ">=3.8"
+requires-python = "==3.11"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
