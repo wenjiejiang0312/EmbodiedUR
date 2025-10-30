@@ -46,7 +46,7 @@
 - **夹爪**: Robotiq 2F-85/2F-140 (需启用 Modbus TCP/IP)
 - **遥操作设备**: Gello 示教器
 - **摄像头**: Intel RealSense D400 系列 (如 D435i) 或标准 USB 摄像头。
-- **主机**: 一台运行 Linux (推荐) 或 Windows 的 PC，具有足够的 USB 端口和计算能力。
+- **主机**: 一台运行 Linux (推荐) 或 Windows 的 PC，具有足够的 USB 端口和计算能力
 
 ## 🚀 安装与环境配置
 
